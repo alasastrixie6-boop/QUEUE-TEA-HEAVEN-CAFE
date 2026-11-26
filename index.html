@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUEUE-TEA HEAVEN CAFÉ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <img src="COFFE SERIES/CAFE.jpg" alt="Coffee icon">
+        </div>
+        <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" onclick="showSection('home'); return false;">Home</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('menu'); return false;">Menu</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('about'); return false;">About Us</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('contact'); return false;">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="#" class="order-btn" id="orderNowBtn" onclick="showSection('menu'); return false;">Order Now</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="page-section active">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-badge">Freshly Brewed ☕</span>
+        <h1 class="hero-title">QUEUE-TEA <span>HEAVEN</span> CAFÉ</h1>
+        <p class="hero-subtitle">Welcome to Queue-Tea Heaven Café! Enjoy your favorite milk tea, frappes, coffee, and refreshing non-coffee drinks. Every sip brings happiness!</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary btn-large" onclick="showSection('menu'); return false;">View Menu</a>
+          <a href="#" class="btn btn-outline btn-large" onclick="openLoginModal(); return false;">Login</a>
+          <a href="#" class="btn btn-outline btn-large" onclick="showSection('about'); return false;">About Us</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="coffee-cup">
+          <div class="cup"></div>
+          <div class="cup-fill"></div>
+          <div class="foam"></div>
+          <div class="latte-art"></div>
+          <div class="steam"></div>
+          <div class="steam steam-2"></div>
+          <div class="steam steam-3"></div>
+        </div>
+        <div class="cookies">
+          <div class="cookie"></div>
+          <div class="cookie cookie-2"></div>
+          <div class="cookie cookie-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon">🥇</div>
+            <div class="stat-number" data-target="500">0</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🥤</div>
+            <div class="stat-number" data-target="18">0</div>
+            <div class="stat-label">Signature Drinks</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">Star Rating</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">⏰</div>
+            <div class="stat-number" data-target="6">0</div>
+            <div class="stat-label">Years Serving</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="featured-section">
+      <div class="container">
+        <div class="section-header center">
+          <h2 class="section-title">Featured Drinks</h2>
+          <p class="section-desc">Our most loved beverages</p>
+        </div>
+        <div class="featured-grid" id="featuredGrid">
+          <!-- Featured products injected by JS -->
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="page-section">
+    <div class="container">
+      <div class="section-header center">
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-desc">Freshly crafted beverages for every mood.</p>
+      </div>
+      <div class="menu-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Coffee">Coffee</button>
+        <button class="filter-btn" data-category="Frappes">Frappes</button>
+        <button class="filter-btn" data-category="Milk Tea">Milk Tea</button>
+        <button class="filter-btn" data-category="Non-Coffee">Non-Coffee</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="page-section">
+    <div class="container">
+      <div class="page-hero">
+        <h1 class="page-title">About Us</h1>
+        <p class="page-subtitle">Our story, our passion, our café.</p>
+      </div>
+      <section class="about section">
+        <div class="container">
+          <div class="section-header center">
+            <h2 class="section-title">Welcome to QUEUE-TEA HEAVEN CAFÉ</h2>
+            <p class="section-desc">Enjoy your favorite milk tea, frappes, coffee, and refreshing non-coffee drinks. Every sip brings happiness!</p>
+          </div>
+          <div class="about-grid">
+          <div class="about-card">
+            <div class="card-icon">
+              <img src="COFFE SERIES/CAFE.jpg" alt="Quality Ingredients icon">
+            </div>
+            <h3>Quality Ingredients</h3>
+            <p>We use only the finest tea leaves, coffee beans, and fresh ingredients to craft every beverage.</p>
+          </div>
+          <div class="about-card">
+            <div class="card-icon">
+              <img src="MILKTEA SERIES/Classic.jpg" alt="Handcrafted Drinks icon">
+            </div>
+            <h3>Handcrafted Drinks</h3>
+            <p>Every drink is made fresh to order by our skilled baristas with care and precision.</p>
+          </div>
+          <div class="about-card">
+            <div class="card-icon">
+              <img src="NON-COFFEE DRINKS/Iced Peach Tea.jpg" alt="Made with Love icon">
+            </div>
+            <h3>Made with Love</h3>
+            <p>Happiness is at the heart of everything we serve. Come experience Queue-Tea Heaven.</p>
+          </div>
+          </div>
+
+          <div class="values">
+            <h3>Our Values</h3>
+            <div class="values-list">
+              <div class="value-item">
+                <span class="value-badge">1</span>
+                <div>
+                  <h4>Quality First</h4>
+                  <p>Premium ingredients in every cup.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <span class="value-badge">2</span>
+                <div>
+                  <h4>Customer Satisfaction</h4>
+                  <p>Your happiness is our priority.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <span class="value-badge">3</span>
+                <div>
+                  <h4>Community</h4>
+                  <p>A welcoming space for everyone.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="page-section">
+    <div class="container">
+      <div class="section-header center">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-desc">We'd love to hear from you.</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <h4>Visit Us</h4>
+              <p>Queue-Tea Heaven Café<br>Programming Street, HelloWorld City</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+              <h4>Call Us</h4>
+              <p>+63 912 345 6789</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">✉️</span>
+            <div>
+              <h4>Email Us</h4>
+              <p>hello@queuteaheaven.com</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🕒</span>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon - Fri: 8:00 AM - 10:00 PM<br>Sat - Sun: 9:00 AM - 11:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <label>Name <span class="req">*</span></label>
+              <input type="text" name="name" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" name="email" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="+63 9xx xxx xxxx">
+            </div>
+            <div class="form-group">
+              <label>Message <span class="req">*</span></label>
+              <textarea name="message" rows="5" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+          <p id="contactMsg" class="form-msg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="brand-icon">☕</div>
+        <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+        <p class="footer-tagline">Happiness in every sip.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showSection('home')">Home</a></li>
+          <li><a href="#" onclick="showSection('menu')">Menu</a></li>
+          <li><a href="#" onclick="showSection('about')">About Us</a></li>
+          <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-staff">
+        <h4>Login</h4>
+        <ul>
+          <li><a href="login.html">Staff Login</a></li>
+          <li><a href="customer-login.html">Customer Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 QUEUE-TEA HEAVEN CAFÉ. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+
+  <!-- Login Modal -->
+  <div class="login-modal-overlay" id="loginModal">
+    <div class="login-modal">
+      <div class="login-modal-header">
+        <h2>Login</h2>
+        <button class="login-modal-close" onclick="closeLoginModal()">&times;</button>
+      </div>
+      <div class="login-modal-content">
+        <h3>Choose Account Type</h3>
+        <div class="login-options">
+          <a href="login.html" class="login-option-btn">
+            <span class="login-icon">👨‍💼</span>
+            <span>Staff Login</span>
+            <span class="login-arrow">→</span>
+          </a>
+          <a href="customer-login.html" class="login-option-btn">
+            <span class="login-icon">👤</span>
+            <span>Customer Login</span>
+            <span class="login-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

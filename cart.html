@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - QUEUE-TEA HEAVEN CAFÉ</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/payment.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">☕</div>
+      <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="menu.html" class="nav-link">Menu</a></li>
+      <li><a href="index.html#about" class="nav-link">About Us</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn" aria-label="Cart">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <a href="cart.html" class="order-btn">Checkout</a>
+    </div>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">Your Cart</h1>
+    <p class="page-subtitle">Review your order before checkout.</p>
+  </div>
+</section>
+
+<section class="checkout section">
+  <div class="container">
+    <div class="checkout-layout">
+
+      <div class="cart-items-panel">
+
+        <div class="cart-empty" id="cartEmpty">
+          <div class="empty-icon">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet.</p>
+          <a href="menu.html" class="btn btn-primary">Browse Menu</a>
+        </div>
+
+        <div class="cart-filled" id="cartFilled" style="display:none;">
+          <div class="cart-header">
+            <h3>Order Summary</h3>
+            <span class="item-count" id="itemCount">0 items</span>
+          </div>
+
+          <div class="cart-list" id="cartList"></div>
+
+          <div class="cart-totals">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span id="cartSubtotal">₱0.00</span>
+            </div>
+            <div class="total-row">
+              <span>Total</span>
+              <span id="cartTotal">₱0.00</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">
+            Proceed to Checkout
+          </button>
+        </div>
+
+      </div>
+
+      <div class="checkout-form-panel" id="checkoutFormPanel" style="display:none;">
+        <div class="form-card">
+          <h3>Customer Information</h3>
+
+          <form id="checkoutForm">
+            <div class="form-group">
+              <label for="customerName">Full Name <span class="req">*</span></label>
+              <input id="customerName" type="text" name="customerName" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+              <label for="customerEmail">Email Address</label>
+              <input id="customerEmail" type="email" name="customerEmail" placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Phone Number <span class="req">*</span></label>
+              <input id="customerPhone" type="tel" name="customerPhone" placeholder="09XXXXXXXXX" pattern="[0-9]{11}" maxlength="11" required>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNotes">Order Notes</label>
+              <textarea id="orderNotes" name="notes" rows="3" placeholder="Special instructions (optional)"></textarea>
+            </div>
+          </form>
+
+          <p id="formMsg" class="form-msg"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT MODAL -->
+<div class="mop-modal-overlay" id="mopModalOverlay" aria-hidden="true">
+  <div class="mop-modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+
+    <div class="mop-modal-header">
+      <div class="mop-brand-icon">☕</div>
+      <div class="mop-brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+      <h2 id="paymentTitle">Payment Method</h2>
+      <p>Select your preferred payment option.</p>
+    </div>
+
+    <div class="mop-order-summary">
+      <strong id="mopOrderTotal">₱0.00</strong>
+    </div>
+
+    <h3 class="mop-section-title">Available Payment Options</h3>
+
+    <div class="mop-options" id="mopOptions"></div>
+
+    <div class="mop-actions">
+      <button type="button" class="mop-confirm-btn" id="mopConfirmBtn">
+        Confirm Order
+      </button>
+      <button type="button" class="mop-cancel-btn" onclick="closeMopModal()">
+        Cancel
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPACT RECEIPT -->
+<section class="success-panel" id="successPanel">
+  <div class="success-card">
+
+    <div class="success-icon">✓</div>
+
+    <h2>Order Received!</h2>
+    <p>Thank you for choosing QUEUE-TEA HEAVEN CAFÉ.</p>
+
+    <div class="ref-box">
+      <strong>Order Reference</strong>
+      <span id="txnRef" class="ref-value">QT-XXXX</span>
+    </div>
+
+    <div class="order-details" id="orderDetails">
+      <p>
+        <strong>Order Number</strong>
+        <span id="orderNum">-</span>
+      </p>
+      <p>
+        <strong>Total Amount</strong>
+        <span id="orderTotal">₱0.00</span>
+      </p>
+      <p>
+        <strong>Payment Method</strong>
+        <span id="orderPayment">-</span>
+      </p>
+      <p>
+        <strong>Order Status</strong>
+        <span class="status-badge">Received</span>
+      </p>
+      <p>
+        <strong>Preparation Time</strong>
+        <span id="orderEstTime">--</span>
+      </p>
+    </div>
+
+    <button type="button" class="btn btn-outline" onclick="location.href='menu.html'">
+      Order Again
+    </button>
+
+    <button type="button" class="btn btn-primary" onclick="location.href='index.html'">
+      Back to Home
+    </button>
+
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - QUEUE-TEA HEAVEN CAFÉ</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">☕</div>
+        <div class="brand-text">QUEUE-TEA HEAVEN</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="orders">
+          <span class="nav-icon">🧾</span>
+          <span class="nav-label">Orders</span>
+        </a>
+        <a href="#" class="nav-item" data-page="products">
+          <span class="nav-icon">🥤</span>
+          <span class="nav-label">Products</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a href="#" class="nav-item nav-logout" id="sidebarLogout">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="staff-label">Staff Account</span>
+        <div class="staff-info" id="staffInfo">
+          <span id="staffName">Loading...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="header-left">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Overview of your café operations</p>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-outline" id="headerLogout">Logout</button>
+        </div>
+      </header>
+
+      <!-- Dashboard Overview -->
+      <section id="view-dashboard" class="admin-view active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="statTotalOrders">0</div>
+            <div class="stat-label">Total Orders</div>
+          </div>
+          <div class="stat-card stat-pending">
+            <div class="stat-value" id="statPendingOrders">0</div>
+            <div class="stat-label">Pending Orders</div>
+          </div>
+          <div class="stat-card stat-completed">
+            <div class="stat-value" id="statCompletedOrders">0</div>
+            <div class="stat-label">Completed Orders</div>
+          </div>
+          <div class="stat-card stat-sales">
+            <div class="stat-value" id="statTotalSales">₱0.00</div>
+            <div class="stat-label">Total Sales</div>
+          </div>
+        </div>
+
+        <div class="recent-orders">
+          <h3 class="section-title">Recent Orders</h3>
+          <div class="table-wrap" id="recentOrdersWrap">
+            <p class="text-muted">Loading orders...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders View -->
+      <section id="view-orders" class="admin-view">
+        <div class="page-toolbar">
+          <div class="toolbar-left">
+            <h3 class="section-title">Order Management</h3>
+          </div>
+          <div class="toolbar-right">
+            <select id="filterPayment" class="form-select">
+              <option value="">All Payment Methods</option>
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="QR Ph">QR Ph</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" id="ordersTableWrap">
+          <p class="text-muted">Loading orders...</p>
+        </div>
+      </section>
+
+      <!-- Products View -->
+      <section id="view-products" class="admin-view">
+        <div class="page-toolbar">
+          <div class="toolbar-left">
+            <h3 class="section-title">Menu Management</h3>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-primary" id="addProductBtn">Add Product</button>
+          </div>
+        </div>
+
+        <!-- Add Product Form -->
+        <div class="form-card" id="addProductForm" style="display:none;">
+          <h3 class="form-title">Add New Product</h3>
+          <form id="productForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Product Name <span class="req">*</span></label>
+                <input type="text" name="name" required placeholder="e.g. Cafe">
+              </div>
+              <div class="form-group">
+                <label>Category <span class="req">*</span></label>
+                <select name="category" required>
+                  <option value="Coffee">Coffee</option>
+                  <option value="Frappes">Frappes</option>
+                  <option value="Milk Tea">Milk Tea</option>
+                  <option value="Non-Coffee">Non-Coffee</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Price (₱) <span class="req">*</span></label>
+                <input type="number" name="price" step="0.01" min="0" required placeholder="0.00">
+              </div>
+              <div class="form-group">
+                <label>Image Path <span class="req">*</span></label>
+                <input type="text" name="image" required placeholder="/COFFE SERIES/CAFE.jpg">
+                <small class="form-hint">Example: ../COFFE SERIES/CAFE.jpg</small>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <input type="text" name="description" placeholder="Product description">
+              </div>
+              <div class="form-group">
+                <label>Available Quantity <span class="req">*</span></label>
+                <input type="number" name="quantity" step="1" min="0" required placeholder="0">
+                <small class="form-hint">Set available stock quantity</small>
+              </div>
+              <div class="form-group">
+                <label>Available for Order</label>
+                <div class="checkbox-wrapper">
+                  <input type="checkbox" name="available" id="productAvailable" checked>
+                  <label for="productAvailable">Yes, this product can be ordered</label>
+                </div>
+              </div>
+              <div class="form-group form-full">
+                <button type="submit" class="btn btn-primary btn-full">Add Product</button>
+                <button type="button" class="btn btn-outline btn-full" id="cancelAddProduct">Cancel</button>
+              </div>
+            </div>
+          </form>
+          <p id="productMsg" class="form-msg"></p>
+        </div>
+
+        <div class="table-wrap" id="productsTableWrap">
+          <p class="text-muted">Loading products...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

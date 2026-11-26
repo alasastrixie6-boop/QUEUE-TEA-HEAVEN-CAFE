@@ -1,0 +1,99 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - QUEUE-TEA HEAVEN CAFÉ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="brand-icon">☕</div>
+        <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link active">Menu</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="cart.html" class="order-btn">View Cart</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Our Menu</h1>
+      <p class="page-subtitle">Freshly crafted beverages for every mood.</p>
+    </div>
+  </section>
+
+  <section class="menu-section section">
+    <div class="container">
+      <div class="menu-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Coffee">Coffee</button>
+        <button class="filter-btn" data-category="Frappes">Frappes</button>
+        <button class="filter-btn" data-category="Milk Tea">Milk Tea</button>
+        <button class="filter-btn" data-category="Non-Coffee">Non-Coffee</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner section">
+    <div class="container cta-content">
+      <h2>Ready to order?</h2>
+      <p>Add your favorites to cart and checkout securely.</p>
+      <a href="cart.html" class="btn btn-primary btn-large">Go to Cart</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="brand-icon">☕</div>
+        <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+        <p class="footer-tagline">Happiness in every sip.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" class="active">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-staff">
+        <h4>Login</h4>
+        <ul>
+          <li><a href="login.html">Staff Login</a></li>
+          <li><a href="customer-login.html">Customer Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 QUEUE-TEA HEAVEN CAFÉ. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
