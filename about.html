@@ -11,22 +11,24 @@
   <header class="header">
     <nav class="navbar">
       <div class="nav-brand">
-        <div class="brand-icon">☕</div>
+        <div class="brand-icon"><img src="assets/brand-mark.png" alt=""></div>
         <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
       </div>
       <ul class="nav-links">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="menu.html" class="nav-link">Menu</a></li>
         <li><a href="about.html" class="nav-link active">About Us</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
       </ul>
       <div class="nav-actions">
+        <a href="index.html#login" class="login-link">Login</a>
         <a href="cart.html" class="cart-btn" aria-label="Cart">
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cart-count">0</span>
         </a>
-        <a href="cart.html" class="order-btn">View Cart</a>
+        <a href="menu.html" class="order-btn">Order Now</a>
       </div>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -34,10 +36,12 @@
     </nav>
   </header>
 
-  <section class="page-hero">
-    <div class="container">
-      <h1 class="page-title">About Us</h1>
-      <p class="page-subtitle">Our story, our passion, our café.</p>
+  <section class="qh-about-feature">
+    <div class="qh-about-copy">
+      <p class="qh-script">More Than Just Tea <span aria-hidden="true">♡</span></p>
+      <h1>About Us</h1>
+      <p>At Queue-Tea Heaven Café, every cup tells a story — a story of happiness, comfort, and good vibes. Our café was born from a simple dream: to bring people together through delicious drinks and cozy moments.</p>
+      <a href="menu.html" class="qh-button qh-button-dark">Explore our menu <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -97,7 +101,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-brand">
-        <div class="brand-icon">☕</div>
+        <div class="brand-icon"><img src="assets/brand-mark.png" alt=""></div>
         <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
         <p class="footer-tagline">Happiness in every sip.</p>
       </div>

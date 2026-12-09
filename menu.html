@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Menu - QUEUE-TEA HEAVEN CAFÉ</title>
   <link rel="stylesheet" href="css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -11,23 +14,24 @@
   <header class="header">
     <nav class="navbar">
       <div class="nav-brand">
-        <div class="brand-icon">☕</div>
+        <div class="brand-icon"><img src="assets/brand-mark.png" alt=""></div>
         <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
       </div>
       <ul class="nav-links">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="menu.html" class="nav-link active">Menu</a></li>
         <li><a href="about.html" class="nav-link">About Us</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
       </ul>
       <div class="nav-actions">
+        <a href="index.html#login" class="login-link">Login</a>
         <a href="cart.html" class="cart-btn" aria-label="Cart">
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cart-count">0</span>
         </a>
-        <a href="cart.html" class="order-btn">View Cart</a>
+        <a href="#menuGrid" class="order-btn">Order Now</a>
       </div>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -35,21 +39,17 @@
     </nav>
   </header>
 
-  <section class="page-hero">
+  <section class="menu-section section qh-menu-content">
     <div class="container">
-      <h1 class="page-title">Our Menu</h1>
-      <p class="page-subtitle">Freshly crafted beverages for every mood.</p>
-    </div>
-  </section>
-
-  <section class="menu-section section">
-    <div class="container">
+      <h2 class="qh-menu-section-title">Find your favorite</h2>
+      <label class="menu-search-label" for="menuSearch">Search the menu</label>
+      <input id="menuSearch" class="menu-search" type="search" placeholder="Try caramel, matcha, or milk tea">
       <div class="menu-filters">
         <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Milk Tea">Milk Tea</button>
         <button class="filter-btn" data-category="Coffee">Coffee</button>
         <button class="filter-btn" data-category="Frappes">Frappes</button>
-        <button class="filter-btn" data-category="Milk Tea">Milk Tea</button>
-        <button class="filter-btn" data-category="Non-Coffee">Non-Coffee</button>
+        <button class="filter-btn" data-category="Non-Coffee">Refreshers</button>
       </div>
       <div class="menu-grid" id="menuGrid">
         <!-- Products injected by JS -->
@@ -68,7 +68,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-brand">
-        <div class="brand-icon">☕</div>
+        <div class="brand-icon"><img src="assets/brand-mark.png" alt=""></div>
         <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
         <p class="footer-tagline">Happiness in every sip.</p>
       </div>

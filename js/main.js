@@ -1,8 +1,59 @@
 // Shared API base
 const API_BASE = '';
 
+async function apiRequest(path, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+      credentials: 'same-origin'
+    });
+  } catch (error) {
+    error.isNetworkError = true;
+    throw error;
+  }
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(result.error || `Request failed (${response.status})`);
+    error.status = response.status;
+    throw error;
+  }
+  return result;
+}
+
+window.qtApiRequest = apiRequest;
+
 // Cart state (stored in localStorage for persistence across pages)
 let cart = JSON.parse(localStorage.getItem('qt_cart')) || [];
+
+const PRODUCT_IMAGE_ALIASES = {
+  'COFFE SERIES/CAFE.jpg': 'assets/drinks/cafe-latte.jpg',
+  'COFFE SERIES/CARAMEL.jpg': 'assets/drinks/caramel-macchiato.png',
+  'COFFE SERIES/MOCHA.jpg': 'assets/drinks/mocha.jpg',
+  'COFFE SERIES/SPANISH.jpg': 'assets/drinks/spanish.jpg',
+  'FRAPPES SERIES/Chocolate.jpg': 'assets/drinks/chocolate-frappe.jpg',
+  'FRAPPES SERIES/Cookies and Cream.jpg': 'assets/drinks/cookies-and-cream.jpg',
+  'FRAPPES SERIES/Java Chip.jpg': 'assets/drinks/java-chip.jpg',
+  'FRAPPES SERIES/Matcha.jpg': 'assets/drinks/matcha-frappe.jpg',
+  'MILKTEA SERIES/Brown sugar pearl.jpg': 'assets/drinks/brown-sugar-pearl.jpg',
+  'MILKTEA SERIES/Classic.jpg': 'assets/drinks/classic-milk-tea.jpg',
+  'MILKTEA SERIES/Okinawa.jpg': 'assets/drinks/okinawa-milk-tea.jpg',
+  'MILKTEA SERIES/Taro.jpg': 'assets/drinks/taro-milk-tea.jpg',
+  'MILKTEA SERIES/wintermelon.jpg': 'assets/drinks/wintermelon-milk-tea.jpg',
+  'NON-COFFEE DRINKS/Blue Lemonade.jpg': 'assets/drinks/blue-lemonade.jpg',
+  'NON-COFFEE DRINKS/Chocolate Drink.jpg': 'assets/drinks/chocolate-drink.jpg',
+  'NON-COFFEE DRINKS/Iced Peach Tea.jpg': 'assets/drinks/iced-peach-tea.jpg',
+  'NON-COFFEE DRINKS/Matcha Latte.jpg': 'assets/drinks/matcha-latte.jpg',
+  'NON-COFFEE DRINKS/Starwberry Yakult.jpg': 'assets/drinks/strawberry-yakult.jpg'
+};
+
+function getProductImageUrl(image) {
+  const source = String(image || '').replace(/\\/g, '/').replace(/^\.\//, '');
+  return PRODUCT_IMAGE_ALIASES[source] || image;
+}
 
 // Update cart badge count
 function updateCartBadge() {
@@ -39,6 +90,15 @@ function removeFromCart(productId) {
   return cart;
 }
 
+function setCartItemQuantity(productId, quantity) {
+  const item = cart.find((c) => c.id === productId);
+  if (!item) return false;
+  item.qty = quantity;
+  localStorage.setItem('qt_cart', JSON.stringify(cart));
+  updateCartBadge();
+  return true;
+}
+
 // Get cart total
 function getCartTotal() {
   return cart.reduce((sum, item) => sum + parseFloat(item.price) * item.qty, 0);
@@ -63,10 +123,51 @@ document.addEventListener('DOMContentLoaded', () => {
   animateStats();
 
   // Open directly to a section when URL hash is present (e.g. index.html#about)
-  const hash = window.location.hash.replace('#', '');
-  if (hash && document.getElementById(hash)) {
-    showSection(hash);
+  const hash = window.location.hash.slice(1);
+  if (hash === 'login') openLoginModal();
+  const hashTarget = hash && document.getElementById(hash);
+  if (hashTarget) {
+    const pageSection = hashTarget.matches('.page-section') ? hashTarget : hashTarget.closest('.page-section');
+    if (pageSection) {
+      showSection(pageSection.id);
+      if (hashTarget !== pageSection) {
+        window.setTimeout(() => hashTarget.scrollIntoView({ block: 'center' }), 100);
+      }
+    }
   }
+
+  const homeSearchForm = document.getElementById('homeSearchForm');
+  if (homeSearchForm) {
+    homeSearchForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const query = document.getElementById('homeSearchInput').value.trim();
+      showSection('menu');
+      const menuSearch = document.getElementById('menuSearch');
+      if (menuSearch) {
+        menuSearch.value = query;
+        menuSearch.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const sectionLink = event.target.closest('[data-section-link]');
+    if (sectionLink) {
+      event.preventDefault();
+      showSection(sectionLink.dataset.sectionLink);
+      return;
+    }
+    if (event.target.closest('[data-open-login]')) {
+      event.preventDefault();
+      openLoginModal();
+      return;
+    }
+    if (event.target.closest('[data-close-login]')) {
+      closeLoginModal();
+      return;
+    }
+    if (event.target.closest('#mobileMenuBtn')) toggleMobileMenu();
+  });
 
   // Contact form
   const contactForm = document.getElementById('contactForm');
@@ -94,6 +195,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  document.querySelectorAll('.qh-update-form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = form.querySelector('input').value.trim();
+      const subject = encodeURIComponent('Queue-Tea Heaven Café newsletter signup');
+      const body = encodeURIComponent(`Please add ${email} to the Queue-Tea Heaven Café newsletter.`);
+      window.location.href = `mailto:queue-tea@gmail.com?subject=${subject}&body=${body}`;
+    });
+  });
+
   // Order Now button on homepage redirects to menu
   const orderNowBtn = document.getElementById('orderNowBtn');
   if (orderNowBtn) {
@@ -105,20 +216,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Export for other modules
-window.qtCart = { cart, addToCart, removeFromCart, getCartTotal, clearCart, updateCartBadge, formatPrice };
+window.qtCart = { cart, addToCart, removeFromCart, setCartItemQuantity, getCartTotal, clearCart, updateCartBadge, formatPrice, imageSrc: getProductImageUrl };
 
-// Login page handling (frontend-only staff authentication)
-const STAFF_ACCOUNTS = [
-  { name: 'Kirstine Baraqquias', username: 'kirstine', password: 'Barraquias123' },
-  { name: 'Gladys Alboro', username: 'gladys', password: 'Alboro123' },
-  { name: 'Trixie Alas-as', username: 'trixie', password: 'Alasas123' },
-];
-
+// Staff login
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
   const loginBtn = document.getElementById('loginBtn');
   const loginMsg = document.getElementById('loginMsg');
-  loginForm.addEventListener('submit', (e) => {
+  loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const username = document.getElementById('username').value.trim();
     const password = document.getElementById('password').value;
@@ -126,31 +231,39 @@ if (loginForm) {
     loginBtn.disabled = true;
     loginMsg.textContent = '';
 
-    const staff = STAFF_ACCOUNTS.find((s) => s.username === username && s.password === password);
-    if (staff) {
-      sessionStorage.setItem('qt_staff', JSON.stringify({ id: 1, name: staff.name, username: staff.username, role: 'staff' }));
-      window.location.href = 'admin/dashboard.html';
-    } else {
-      loginMsg.textContent = 'Invalid username or password';
+    try {
+      const result = await apiRequest('/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password })
+      });
+      window.location.href = result.redirect;
+    } catch (error) {
+      loginMsg.textContent = error.message;
       loginMsg.className = 'form-msg error';
+    } finally {
+      loginBtn.textContent = 'Sign In';
+      loginBtn.disabled = false;
     }
-    loginBtn.textContent = 'Sign In';
-    loginBtn.disabled = false;
   });
 }
 
 // Customer login page handling
 const customerLoginForm = document.getElementById('customerLoginForm');
 if (customerLoginForm) {
-  // Redirect if already logged in
-  const existingCustomer = localStorage.getItem('qt_customer');
-  if (existingCustomer) {
-    window.location.href = 'customer-orders.html';
-  }
-
   const customerLoginBtn = document.getElementById('customerLoginBtn');
   const customerLoginMsg = document.getElementById('customerLoginMsg');
-  customerLoginForm.addEventListener('submit', (e) => {
+  apiRequest('/api/customer/session')
+    .then((result) => {
+      if (result.authenticated) {
+        localStorage.setItem('qt_customer', JSON.stringify(result.customer));
+        window.location.href = 'customer-orders.html';
+      }
+    })
+    .catch((error) => {
+      if (error.isNetworkError) customerLoginMsg.textContent = 'Unable to reach the café server. Please try again.';
+    });
+
+  customerLoginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = document.getElementById('customerEmail').value.trim();
     const password = document.getElementById('customerPassword').value;
@@ -158,20 +271,20 @@ if (customerLoginForm) {
     customerLoginBtn.disabled = true;
     customerLoginMsg.textContent = '';
 
-    // Validate against registered customers (localStorage only)
-    const customers = JSON.parse(localStorage.getItem('qt_customers') || '[]');
-    const customer = customers.find((c) => c.email === email && c.password === password);
-
-    if (customer) {
-      localStorage.setItem('qt_customer', JSON.stringify({ id: customer.id, name: customer.name, email: customer.email }));
-      customerLoginMsg.textContent = '';
+    try {
+      const result = await apiRequest('/api/customer/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+      localStorage.setItem('qt_customer', JSON.stringify(result.customer));
       window.location.href = 'customer-orders.html';
-    } else {
-      customerLoginMsg.textContent = 'Invalid email or password';
+    } catch (error) {
+      customerLoginMsg.textContent = error.message;
       customerLoginMsg.className = 'form-msg error';
+    } finally {
+      customerLoginBtn.textContent = 'Sign In';
+      customerLoginBtn.disabled = false;
     }
-    customerLoginBtn.textContent = 'Sign In';
-    customerLoginBtn.disabled = false;
   });
 }
 
@@ -181,7 +294,7 @@ if (customerRegisterForm) {
   const customerRegisterBtn = document.getElementById('customerRegisterBtn');
   const customerRegisterMsg = document.getElementById('customerRegisterMsg');
 
-  customerRegisterForm.addEventListener('submit', (e) => {
+  customerRegisterForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('regCustomerName').value.trim();
     const email = document.getElementById('regCustomerEmail').value.trim();
@@ -200,25 +313,20 @@ if (customerRegisterForm) {
       return;
     }
 
-    // Register without server (localStorage only)
-    const existing = JSON.parse(localStorage.getItem('qt_customers') || '[]');
-    if (existing.find((c) => c.email === email)) {
-      customerRegisterMsg.textContent = 'Email already registered';
+    try {
+      const result = await apiRequest('/api/customer/register', {
+        method: 'POST',
+        body: JSON.stringify({ name, email, password })
+      });
+      localStorage.setItem('qt_customer', JSON.stringify(result.customer));
+      window.location.href = 'customer-orders.html';
+    } catch (error) {
+      customerRegisterMsg.textContent = error.message;
       customerRegisterMsg.className = 'form-msg error';
+    } finally {
       customerRegisterBtn.textContent = 'Create Account';
       customerRegisterBtn.disabled = false;
-      return;
     }
-    const newCustomer = { id: Date.now(), name, email, password, created_at: new Date().toISOString() };
-    existing.push(newCustomer);
-    localStorage.setItem('qt_customers', JSON.stringify(existing));
-    localStorage.setItem('qt_customer', JSON.stringify({ id: newCustomer.id, name, email }));
-    customerRegisterMsg.textContent = '';
-    customerRegisterMsg.className = 'form-msg';
-    window.location.href = 'customer-orders.html';
-
-    customerRegisterBtn.textContent = 'Create Account';
-    customerRegisterBtn.disabled = false;
   });
 }
 
@@ -287,14 +395,26 @@ function showSection(sectionId) {
 
   // Update active nav link
   links.forEach((l) => l.classList.remove('active'));
-  const activeLink = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+  const activeLink = document.querySelector(`.nav-link[data-section-link="${sectionId}"]`);
   if (activeLink) activeLink.classList.add('active');
 
   // Close mobile menu if open
   const navLinks = document.querySelector('.nav-links');
   if (navLinks) {
-    navLinks.style.display = '';
+    navLinks.classList.remove('is-open');
+    const menuButton = document.getElementById('mobileMenuBtn');
+    if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
   }
+}
+
+function focusMenuSearch() {
+  window.setTimeout(() => document.getElementById('menuSearch')?.focus(), 100);
+}
+
+function setMenuCategory(category) {
+  const filter = [...document.querySelectorAll('.filter-btn')]
+    .find((button) => button.getAttribute('data-category') === category);
+  filter?.click();
 }
 
 // Stats counter animation
@@ -319,18 +439,9 @@ function animateStats() {
 function toggleMobileMenu() {
   const navLinks = document.querySelector('.nav-links');
   if (navLinks) {
-    const isOpen = navLinks.style.display === 'flex';
-    navLinks.style.display = isOpen ? 'none' : 'flex';
-    navLinks.style.flexDirection = 'column';
-    navLinks.style.position = 'absolute';
-    navLinks.style.top = '70px';
-    navLinks.style.left = '0';
-    navLinks.style.right = '0';
-    navLinks.style.background = 'var(--foam)';
-    navLinks.style.padding = '1rem';
-    navLinks.style.borderTop = '1px solid var(--cream-dark)';
-    navLinks.style.gap = '1rem';
-    navLinks.style.zIndex = '1000';
+    const isOpen = navLinks.classList.toggle('is-open');
+    const menuButton = document.getElementById('mobileMenuBtn');
+    if (menuButton) menuButton.setAttribute('aria-expanded', String(isOpen));
   }
 }
 

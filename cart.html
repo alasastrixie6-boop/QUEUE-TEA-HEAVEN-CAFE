@@ -7,7 +7,6 @@
   <title>Checkout - QUEUE-TEA HEAVEN CAFÉ</title>
 
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/payment.css">
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 </head>
@@ -16,7 +15,7 @@
 <header class="header">
   <nav class="navbar">
     <div class="nav-brand">
-      <div class="brand-icon">☕</div>
+      <div class="brand-icon"><img src="assets/brand-mark.png" alt=""></div>
       <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
     </div>
 
@@ -28,14 +27,15 @@
     </ul>
 
     <div class="nav-actions">
+      <a href="index.html#login" class="login-link">Login</a>
       <a href="cart.html" class="cart-btn" aria-label="Cart">
         <span class="cart-icon">🛒</span>
         <span class="cart-count" id="cart-count">0</span>
       </a>
-      <a href="cart.html" class="order-btn">Checkout</a>
+      <a href="menu.html" class="order-btn">Order Now</a>
     </div>
 
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
       <span class="bar"></span>
       <span class="bar"></span>
       <span class="bar"></span>
@@ -141,12 +141,13 @@
     <h3 class="mop-section-title">Available Payment Options</h3>
 
     <div class="mop-options" id="mopOptions"></div>
+    <p id="mopError" class="form-msg error" role="alert"></p>
 
     <div class="mop-actions">
       <button type="button" class="mop-confirm-btn" id="mopConfirmBtn">
         Confirm Order
       </button>
-      <button type="button" class="mop-cancel-btn" onclick="closeMopModal()">
+      <button type="button" class="mop-cancel-btn" id="mopCancelBtn">
         Cancel
       </button>
     </div>
@@ -191,13 +192,13 @@
       </p>
     </div>
 
-    <button type="button" class="btn btn-outline" onclick="location.href='menu.html'">
+    <a class="btn btn-outline" href="menu.html">
       Order Again
-    </button>
+    </a>
 
-    <button type="button" class="btn btn-primary" onclick="location.href='index.html'">
+    <a class="btn btn-primary" href="index.html">
       Back to Home
-    </button>
+    </a>
 
   </div>
 </section>

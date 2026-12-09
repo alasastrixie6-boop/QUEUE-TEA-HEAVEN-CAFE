@@ -1,0 +1,29 @@
+{
+  "entryPath": ".open-design/courtyard-at-dusk-3d-scene/courtyard-at-dusk-3d-scene.html",
+  "id": "2026-12-09T14-26-54",
+  "createdAt": "2026-12-09T14:26:54.284Z",
+  "mode": "page",
+  "errors": 0,
+  "warnings": 1,
+  "findings": [
+    {
+      "severity": "warning",
+      "check": "webgl",
+      "message": "#stage: the canvas is one flat color — the scene rendered nothing. A model or texture may have failed to load (see broken-asset), the camera may be pointing away, or the render loop didn't run."
+    }
+  ],
+  "images": [
+    {
+      "label": "desktop",
+      "file": "01-desktop.jpg",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "label": "mobile",
+      "file": "02-mobile.jpg",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

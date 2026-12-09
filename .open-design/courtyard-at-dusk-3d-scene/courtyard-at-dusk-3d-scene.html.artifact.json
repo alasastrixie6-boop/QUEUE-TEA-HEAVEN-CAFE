@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "Courtyard at dusk — 3D scene",
+  "entry": ".open-design/courtyard-at-dusk-3d-scene/courtyard-at-dusk-3d-scene.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "standalone",
+    "site",
+    "png",
+    "jpeg",
+    "pdf"
+  ],
+  "supportingFiles": [
+    "assets/qwantani_dusk_2_puresky_1k.hdr",
+    "assets/cobblestone_floor_04/cobblestone_floor_04_diff_1k.jpg",
+    "assets/cobblestone_floor_04/cobblestone_floor_04_nor_gl_1k.jpg",
+    "assets/cobblestone_floor_04/cobblestone_floor_04_arm_1k.jpg",
+    "assets/rustic_stone_wall_02/rustic_stone_wall_02_diff_1k.jpg",
+    "assets/rustic_stone_wall_02/rustic_stone_wall_02_nor_gl_1k.jpg",
+    "assets/rustic_stone_wall_02/rustic_stone_wall_02_arm_1k.jpg",
+    "assets/Lantern_01/Lantern_01_1k.gltf",
+    "assets/Lantern_01/Lantern_01.bin",
+    "assets/Lantern_01/textures/Lantern_01_brass_diff_1k.jpg",
+    "assets/Lantern_01/textures/Lantern_01_brass_nor_gl_1k.jpg",
+    "assets/Lantern_01/textures/Lantern_01_brass_arm_1k.jpg",
+    "assets/planter_box_03/planter_box_03_1k.gltf",
+    "assets/planter_box_03/planter_box_03.bin",
+    "assets/planter_box_03/textures/planter_box_03_diff_1k.jpg",
+    "assets/planter_box_03/textures/planter_box_03_nor_gl_1k.jpg",
+    "assets/planter_box_03/textures/planter_box_03_arm_1k.jpg"
+  ],
+  "createdAt": "2026-12-09T14:37:52.872Z",
+  "updatedAt": "2026-12-09T14:37:52.872Z",
+  "sourceSkillId": "od:prototype:3d-scene:example",
+  "metadata": {
+    "remixedFrom": "od:prototype:3d-scene:example"
+  }
+}

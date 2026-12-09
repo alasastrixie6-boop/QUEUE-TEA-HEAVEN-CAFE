@@ -3,176 +3,180 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - QUEUE-TEA HEAVEN CAFÉ</title>
+  <title>Admin Dashboard - QUEUE-TEA HEAVEN CAFÉ</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/dashboard.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="admin-page">
   <div class="admin-layout">
     <aside class="admin-sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-icon">☕</div>
-        <div class="brand-text">QUEUE-TEA HEAVEN</div>
-      </div>
-      <nav class="sidebar-nav">
-        <a href="#" class="nav-item active" data-page="dashboard">
-          <span class="nav-icon">📊</span>
-          <span class="nav-label">Dashboard</span>
-        </a>
-        <a href="#" class="nav-item" data-page="orders">
-          <span class="nav-icon">🧾</span>
-          <span class="nav-label">Orders</span>
-        </a>
-        <a href="#" class="nav-item" data-page="products">
-          <span class="nav-icon">🥤</span>
-          <span class="nav-label">Products</span>
-        </a>
+      <a class="sidebar-brand" href="/admin/dashboard" aria-label="Queue-Tea dashboard">
+        <img src="../assets/brand-mark.png" alt="">
+        <span>QUEUE-TEA<small>HEAVEN CAFÉ</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="#dashboard" class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">Dashboard</span></a>
+        <a href="#orders" class="nav-item" data-page="orders"><span class="nav-icon">▤</span><span class="nav-label">Orders</span></a>
+        <a href="#products" class="nav-item" data-page="products"><span class="nav-icon">📦</span><span class="nav-label">Inventory</span></a>
+        <a href="#customers" class="nav-item" data-page="customers"><span class="nav-icon">♙</span><span class="nav-label">Customers</span></a>
+        <a href="#reports" class="nav-item" data-page="reports"><span class="nav-icon">▥</span><span class="nav-label">Reports</span></a>
+        <a href="#settings" class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></a>
         <div class="nav-divider"></div>
-        <a href="#" class="nav-item nav-logout" id="sidebarLogout">
-          <span class="nav-icon">🚪</span>
-          <span class="nav-label">Logout</span>
-        </a>
+        <button type="button" class="nav-item nav-logout" id="sidebarLogout"><span class="nav-icon">↪</span><span class="nav-label">Logout</span></button>
       </nav>
       <div class="sidebar-footer">
-        <span class="staff-label">Staff Account</span>
-        <div class="staff-info" id="staffInfo">
-          <span id="staffName">Loading...</span>
-        </div>
+        <img src="../assets/brand-mark.png" alt="">
+        <div><small>Administrator</small><strong id="staffName">Loading...</strong></div>
       </div>
     </aside>
 
     <main class="admin-main">
       <header class="admin-header">
         <div class="header-left">
+          <p class="admin-eyebrow">QUEUE-TEA HEAVEN CAFÉ</p>
           <h1 id="pageTitle">Dashboard</h1>
-          <p id="pageSubtitle">Overview of your café operations</p>
+          <p id="pageSubtitle">A warm overview of your café today.</p>
         </div>
         <div class="header-right">
-          <button class="btn btn-outline" id="headerLogout">Logout</button>
+          <button type="button" class="btn btn-outline" id="refreshViewBtn">↻ <span>Refresh</span></button>
+          <button type="button" class="btn btn-primary" id="headerLogout">Logout</button>
         </div>
       </header>
 
-      <!-- Dashboard Overview -->
+      <div id="adminMessage" class="admin-message" role="status" aria-live="polite"></div>
+
       <section id="view-dashboard" class="admin-view active">
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value" id="statTotalOrders">0</div>
-            <div class="stat-label">Total Orders</div>
-          </div>
-          <div class="stat-card stat-pending">
-            <div class="stat-value" id="statPendingOrders">0</div>
-            <div class="stat-label">Pending Orders</div>
-          </div>
-          <div class="stat-card stat-completed">
-            <div class="stat-value" id="statCompletedOrders">0</div>
-            <div class="stat-label">Completed Orders</div>
-          </div>
-          <div class="stat-card stat-sales">
-            <div class="stat-value" id="statTotalSales">₱0.00</div>
-            <div class="stat-label">Total Sales</div>
-          </div>
+          <article class="stat-card"><span class="stat-icon">▤</span><div><span class="stat-label">Total Orders</span><strong class="stat-value" id="statTotalOrders">0</strong><small>All recorded orders</small></div></article>
+          <article class="stat-card"><span class="stat-icon">₱</span><div><span class="stat-label">Total Sales</span><strong class="stat-value" id="statTotalSales">₱0.00</strong><small>Order value to date</small></div></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><div><span class="stat-label">Pending Orders</span><strong class="stat-value" id="statPendingOrders">0</strong><small>Need your attention</small></div></article>
+          <article class="stat-card"><span class="stat-icon">♙</span><div><span class="stat-label">Customers</span><strong class="stat-value" id="statTotalCustomers">0</strong><small>Registered customers</small></div></article>
         </div>
-
-        <div class="recent-orders">
-          <h3 class="section-title">Recent Orders</h3>
-          <div class="table-wrap" id="recentOrdersWrap">
-            <p class="text-muted">Loading orders...</p>
-          </div>
+        <div class="dashboard-grid">
+          <section class="panel-card sales-panel">
+            <div class="panel-heading"><div><p class="panel-kicker">Performance</p><h2>Sales overview</h2></div><span class="panel-period">Last 6 months</span></div>
+            <div id="salesChart" class="sales-chart" aria-label="Sales over the last six months"></div>
+          </section>
+          <section class="panel-card popular-panel">
+            <div class="panel-heading"><div><p class="panel-kicker">Customer favorites</p><h2>Popular drinks</h2></div></div>
+            <div id="popularProducts" class="popular-products"><p class="text-muted">Loading menu sales...</p></div>
+          </section>
         </div>
+        <section class="panel-card recent-orders">
+          <div class="panel-heading"><div><p class="panel-kicker">Latest activity</p><h2>Recent orders</h2></div><button type="button" class="text-button" data-open-page="orders">View all →</button></div>
+          <div class="table-wrap" id="recentOrdersWrap"><p class="text-muted">Loading orders...</p></div>
+        </section>
       </section>
 
-      <!-- Orders View -->
       <section id="view-orders" class="admin-view">
         <div class="page-toolbar">
-          <div class="toolbar-left">
-            <h3 class="section-title">Order Management</h3>
-          </div>
-          <div class="toolbar-right">
-            <select id="filterPayment" class="form-select">
-              <option value="">All Payment Methods</option>
-              <option value="GCash">GCash</option>
-              <option value="Maya">Maya</option>
-              <option value="QR Ph">QR Ph</option>
-              <option value="Cash">Cash</option>
+          <div><p class="panel-kicker">Customer activity</p><h2 class="section-title">Order management</h2></div>
+          <div class="toolbar-controls">
+            <input id="ordersSearch" class="form-control" type="search" placeholder="Search order or customer" aria-label="Search orders">
+            <select id="filterOrderStatus" class="form-control" aria-label="Filter by order status">
+              <option value="">All statuses</option><option>Pending</option><option>Accepted</option><option>Completed</option><option>Rejected</option>
             </select>
+            <select id="filterPayment" class="form-control" aria-label="Filter by payment method">
+              <option value="">All payments</option><option>GCash</option><option>Maya</option><option>QR Ph</option><option>Cash</option>
+            </select>
+            <button type="button" class="btn btn-outline" id="exportExcelBtn">📊 Excel</button>
+            <button type="button" class="btn btn-outline" id="exportPdfBtn">🖨 PDF</button>
           </div>
         </div>
-        <div class="table-wrap" id="ordersTableWrap">
-          <p class="text-muted">Loading orders...</p>
-        </div>
+        <div class="panel-card"><div class="table-wrap" id="ordersTableWrap"><p class="text-muted">Loading orders...</p></div></div>
       </section>
 
-      <!-- Products View -->
       <section id="view-products" class="admin-view">
         <div class="page-toolbar">
-          <div class="toolbar-left">
-            <h3 class="section-title">Menu Management</h3>
-          </div>
-          <div class="toolbar-right">
-            <button class="btn btn-primary" id="addProductBtn">Add Product</button>
+          <div><p class="panel-kicker">Keep stock up to date</p><h2 class="section-title">Inventory</h2></div>
+          <div class="toolbar-controls">
+            <input id="productsSearch" class="form-control" type="search" placeholder="Search drinks" aria-label="Search menu items">
+            <select id="filterProductCategory" class="form-control" aria-label="Filter by category">
+              <option value="">All categories</option><option>Coffee</option><option>Frappes</option><option>Milk Tea</option><option>Non-Coffee</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="addProductBtn">＋ Add product</button>
           </div>
         </div>
-
-        <!-- Add Product Form -->
-        <div class="form-card" id="addProductForm" style="display:none;">
-          <h3 class="form-title">Add New Product</h3>
+        <section class="panel-card form-card" id="productFormPanel" hidden>
+          <div class="panel-heading"><div><p class="panel-kicker">Menu item</p><h2 class="form-title" id="productFormTitle">Add a drink</h2></div><button type="button" class="icon-button" id="cancelAddProduct" aria-label="Close form">×</button></div>
           <form id="productForm">
+            <input type="hidden" name="id">
             <div class="form-grid">
-              <div class="form-group">
-                <label>Product Name <span class="req">*</span></label>
-                <input type="text" name="name" required placeholder="e.g. Cafe">
-              </div>
-              <div class="form-group">
-                <label>Category <span class="req">*</span></label>
-                <select name="category" required>
-                  <option value="Coffee">Coffee</option>
-                  <option value="Frappes">Frappes</option>
-                  <option value="Milk Tea">Milk Tea</option>
-                  <option value="Non-Coffee">Non-Coffee</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Price (₱) <span class="req">*</span></label>
-                <input type="number" name="price" step="0.01" min="0" required placeholder="0.00">
-              </div>
-              <div class="form-group">
-                <label>Image Path <span class="req">*</span></label>
-                <input type="text" name="image" required placeholder="/COFFE SERIES/CAFE.jpg">
-                <small class="form-hint">Example: ../COFFE SERIES/CAFE.jpg</small>
-              </div>
-              <div class="form-group">
-                <label>Description</label>
-                <input type="text" name="description" placeholder="Product description">
-              </div>
-              <div class="form-group">
-                <label>Available Quantity <span class="req">*</span></label>
-                <input type="number" name="quantity" step="1" min="0" required placeholder="0">
-                <small class="form-hint">Set available stock quantity</small>
-              </div>
-              <div class="form-group">
-                <label>Available for Order</label>
-                <div class="checkbox-wrapper">
-                  <input type="checkbox" name="available" id="productAvailable" checked>
-                  <label for="productAvailable">Yes, this product can be ordered</label>
-                </div>
-              </div>
-              <div class="form-group form-full">
-                <button type="submit" class="btn btn-primary btn-full">Add Product</button>
-                <button type="button" class="btn btn-outline btn-full" id="cancelAddProduct">Cancel</button>
-              </div>
+              <div class="form-group"><label for="productName">Product name</label><input id="productName" name="name" class="form-control" required maxlength="100"></div>
+              <div class="form-group"><label for="productCategory">Category</label><select id="productCategory" name="category" class="form-control" required><option>Coffee</option><option>Frappes</option><option>Milk Tea</option><option>Non-Coffee</option></select></div>
+              <div class="form-group"><label for="productPrice">Price (₱)</label><input id="productPrice" name="price" class="form-control" type="number" step="0.01" min="0" required></div>
+              <div class="form-group"><label for="productQuantity">Stock quantity</label><input id="productQuantity" name="quantity" class="form-control" type="number" min="0" step="1" required></div>
+              <div class="form-group form-full"><label for="productImage">Image path</label><input id="productImage" name="image" class="form-control" required placeholder="COFFE SERIES/CAFE.jpg"></div>
+              <div class="form-group form-full"><label for="productDescription">Description</label><textarea id="productDescription" name="description" class="form-control" rows="2" maxlength="240"></textarea></div>
+              <label class="checkbox-wrapper"><input type="checkbox" name="available" checked><span>Available for ordering</span></label>
+              <div class="form-actions form-full"><button type="submit" class="btn btn-primary" id="saveProductBtn">Save product</button><button type="button" class="btn btn-outline" id="cancelProductForm">Cancel</button></div>
             </div>
           </form>
-          <p id="productMsg" class="form-msg"></p>
-        </div>
+        </section>
+        <section class="panel-card"><div class="table-wrap" id="productsTableWrap"><p class="text-muted">Loading inventory...</p></div></section>
+      </section>
 
-        <div class="table-wrap" id="productsTableWrap">
-          <p class="text-muted">Loading products...</p>
+      <section id="view-customers" class="admin-view">
+        <div class="page-toolbar"><div><p class="panel-kicker">Your community</p><h2 class="section-title">Customers</h2></div></div>
+        <section class="panel-card"><div class="table-wrap" id="customersTableWrap"><p class="text-muted">Loading customers...</p></div></section>
+      </section>
+
+      <section id="view-reports" class="admin-view">
+        <div class="page-toolbar"><div><p class="panel-kicker">At a glance</p><h2 class="section-title">Reports</h2></div></div>
+        <div class="stats-grid report-stats">
+          <article class="stat-card"><span class="stat-icon">▤</span><div><span class="stat-label">Orders</span><strong class="stat-value" id="reportOrders">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">₱</span><div><span class="stat-label">Sales</span><strong class="stat-value" id="reportSales">₱0.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">☕</span><div><span class="stat-label">Top item</span><strong class="stat-value stat-value-small" id="reportTopItem">—</strong></div></article>
         </div>
+        <section class="panel-card"><div class="panel-heading"><div><p class="panel-kicker">Best sellers</p><h2>Items ordered</h2></div></div><div id="reportProducts" class="report-products"></div></section>
+      </section>
+
+      <section id="view-settings" class="admin-view">
+        <div class="page-toolbar"><div><p class="panel-kicker">Make it yours</p><h2 class="section-title">Settings</h2></div></div>
+        <section class="panel-card settings-panel">
+          <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+            <button type="button" class="settings-tab active" data-settings-tab="general" role="tab" aria-selected="true">General</button>
+            <button type="button" class="settings-tab" data-settings-tab="payments" role="tab" aria-selected="false">Payment</button>
+            <button type="button" class="settings-tab" data-settings-tab="notifications" role="tab" aria-selected="false">Notifications</button>
+          </div>
+          <form id="settingsForm">
+            <div class="settings-content active" data-settings-content="general">
+              <h3>General settings</h3><p class="form-hint">Update the details shown to your customers.</p>
+              <div class="form-grid settings-grid">
+                <div class="form-group form-full"><label for="settingsCafeName">Café name</label><input id="settingsCafeName" name="cafeName" class="form-control" required maxlength="100"></div>
+                <div class="form-group"><label for="settingsEmail">Contact email</label><input id="settingsEmail" name="contactEmail" class="form-control" type="email" required></div>
+                <div class="form-group"><label for="settingsHours">Business hours</label><input id="settingsHours" name="businessHours" class="form-control" required maxlength="100"></div>
+              </div>
+            </div>
+            <div class="settings-content" data-settings-content="payments" hidden>
+              <h3>Payment methods</h3><p class="form-hint">Choose which options customers may select at checkout.</p>
+              <label class="settings-check"><input type="checkbox" name="paymentMethods.gcash"><span>GCash</span></label>
+              <label class="settings-check"><input type="checkbox" name="paymentMethods.maya"><span>Maya</span></label>
+              <label class="settings-check"><input type="checkbox" name="paymentMethods.qrPh"><span>QR Ph</span></label>
+              <label class="settings-check"><input type="checkbox" name="paymentMethods.cash"><span>Cash</span></label>
+            </div>
+            <div class="settings-content" data-settings-content="notifications" hidden>
+              <h3>Notifications</h3><p class="form-hint">Choose the updates you want to see in the dashboard.</p>
+              <label class="settings-check"><input type="checkbox" name="notifications.newOrders"><span>New orders</span></label>
+              <label class="settings-check"><input type="checkbox" name="notifications.lowStock"><span>Low stock alerts</span></label>
+              <label class="settings-check"><input type="checkbox" name="notifications.dailySummary"><span>Daily sales summary</span></label>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary" id="saveSettingsBtn">Save changes</button></div>
+          </form>
+        </section>
       </section>
     </main>
   </div>
 
+  <dialog id="orderDialog" class="order-dialog">
+    <div class="panel-heading"><div><p class="panel-kicker">Order details</p><h2 id="orderDialogTitle">Order</h2></div><button type="button" class="icon-button" id="closeOrderDialog" aria-label="Close order details">×</button></div>
+    <div id="orderDetailContent"></div>
+  </dialog>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/dashboard.js"></script>
 </body>

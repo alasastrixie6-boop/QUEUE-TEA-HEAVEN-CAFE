@@ -4,8 +4,10 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open index.html",
-            "file": "${workspaceFolder}/index.html"
+            "name": "Queue-Tea client + server",
+            "url": "http://localhost:3001/",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "Run Queue-Tea server"
         }
     ]
 }

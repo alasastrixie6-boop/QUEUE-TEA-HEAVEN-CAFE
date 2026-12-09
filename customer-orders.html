@@ -11,7 +11,7 @@
   <div class="admin-layout">
     <aside class="admin-sidebar">
       <div class="sidebar-brand">
-        <div class="brand-icon">☕</div>
+        <div class="brand-icon"><img src="assets/brand-mark.png" alt="Queue-Tea Heaven Café logo"></div>
         <div class="brand-text">QUEUE-TEA HEAVEN</div>
       </div>
       <nav class="sidebar-nav">
@@ -67,139 +67,6 @@
   </div>
 
   <script src="js/main.js"></script>
-  <script>
-    let currentCustomer = null;
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      // Check customer session
-      const customerJson = localStorage.getItem('qt_customer');
-      if (!customerJson) {
-        window.location.href = 'customer-login.html';
-        return;
-      }
-      currentCustomer = JSON.parse(customerJson);
-      document.getElementById('customerName').textContent = currentCustomer.name || currentCustomer.email;
-
-      // Logout
-      document.getElementById('sidebarLogout').addEventListener('click', () => {
-        localStorage.removeItem('qt_customer');
-        window.location.href = 'customer-login.html';
-      });
-      document.getElementById('headerLogout').addEventListener('click', () => {
-        localStorage.removeItem('qt_customer');
-        window.location.href = 'customer-login.html';
-      });
-
-      // Browse menu
-      document.getElementById('navBrowseMenu').addEventListener('click', (e) => {
-        e.preventDefault();
-        window.location.href = 'menu.html';
-      });
-
-      loadOrders();
-    });
-
-    function autoCompleteOrders() {
-      const orders = JSON.parse(localStorage.getItem('qt_orders') || '[]');
-      const now = new Date();
-      let changed = false;
-      const updated = orders.map((o) => {
-        if (o.order_status === 'Pending' && o.estimated_completed_at && new Date(o.estimated_completed_at) <= now) {
-          changed = true;
-          return { ...o, order_status: 'Completed', updated_at: now.toISOString() };
-        }
-        return o;
-      });
-      if (changed) {
-        localStorage.setItem('qt_orders', JSON.stringify(updated));
-      }
-      return updated;
-    }
-
-    function loadOrders() {
-      const wrap = document.getElementById('ordersTableWrap');
-      const noOrdersMsg = document.getElementById('noOrdersMsg');
-      const allOrders = autoCompleteOrders();
-      
-      // Filter orders by customer email or name
-      const customerEmail = currentCustomer.email;
-      const customerName = currentCustomer.name;
-      const myOrders = allOrders.filter((o) => 
-        o.customer_email === customerEmail || 
-        o.customer_name === customerName ||
-        (o.customer_name && o.customer_name.includes(customerEmail.split('@')[0]))
-      );
-
-      if (myOrders.length === 0) {
-        wrap.innerHTML = '';
-        noOrdersMsg.style.display = 'block';
-        return;
-      }
-
-      noOrdersMsg.style.display = 'none';
-      wrap.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Order #</th>
-              <th>Date</th>
-              <th>Items</th>
-              <th>Total</th>
-              <th>Payment</th>
-              <th>Payment Status</th>
-              <th>Order Status</th>
-              <th>ETA</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${myOrders.reverse().map((o) => {
-              const items = typeof o.items === 'string' ? JSON.parse(o.items) : o.items;
-              const itemSummary = items.map((i) => i.name + ' ×' + i.qty).join(', ');
-              const date = new Date(o.created_at).toLocaleDateString() + ' ' + new Date(o.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-              const estTime = o.estimated_time ? o.estimated_time : '--';
-              return `
-                <tr>
-                  <td><strong>#${o.order_number.split('-')[1]}</strong></td>
-                  <td>${date}</td>
-                  <td>${escapeHtml(itemSummary)}</td>
-                  <td>${formatPrice(o.total)}</td>
-                  <td>${escapeHtml(o.payment_method)}</td>
-                  <td><span class="status-badge ${getStatusClass(o.payment_status)}">${escapeHtml(o.payment_status)}</span></td>
-                  <td><span class="status-badge ${getOrderStatusClass(o.order_status)}">${escapeHtml(o.order_status)}</span></td>
-                  <td><span class="eta-badge">${escapeHtml(estTime)}</span></td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function escapeHtml(text) {
-      if (text == null) return '';
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    function formatPrice(price) {
-      return '₱' + parseFloat(price).toFixed(2);
-    }
-
-    function getStatusClass(status) {
-      const s = (status || '').toLowerCase();
-      if (s.includes('paid')) return 'status-paid';
-      if (s.includes('failed')) return 'status-failed';
-      return 'status-pending';
-    }
-
-    function getOrderStatusClass(status) {
-      const s = (status || '').toLowerCase();
-      if (s === 'completed') return 'status-completed';
-      if (s === 'rejected') return 'status-failed';
-      if (s === 'accepted') return 'status-paid';
-      return 'status-pending';
-    }
-  </script>
+  <script src="js/customer-orders.js"></script>
 </body>
 </html>

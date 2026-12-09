@@ -6,30 +6,32 @@
   <title>QUEUE-TEA HEAVEN CAFÉ</title>
   <link rel="stylesheet" href="css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-  <header class="header">
+<body class="qh-site">
+  <header class="header qh-site-header">
     <nav class="navbar">
       <div class="nav-brand">
         <div class="brand-icon">
-          <img src="COFFE SERIES/CAFE.jpg" alt="Coffee icon">
+          <img src="assets/brand-mark.png" alt="Queue-Tea Heaven Café logo">
         </div>
         <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
       </div>
       <ul class="nav-links">
-        <li><a href="#" class="nav-link active" onclick="showSection('home'); return false;">Home</a></li>
-        <li><a href="#" class="nav-link" onclick="showSection('menu'); return false;">Menu</a></li>
-        <li><a href="#" class="nav-link" onclick="showSection('about'); return false;">About Us</a></li>
-        <li><a href="#" class="nav-link" onclick="showSection('contact'); return false;">Contact</a></li>
+        <li><a href="#home" class="nav-link active" data-section-link="home">Home</a></li>
+        <li><a href="#menu" class="nav-link" data-section-link="menu">Menu</a></li>
+        <li><a href="#about" class="nav-link" data-section-link="about">About Us</a></li>
+        <li><a href="#contact" class="nav-link" data-section-link="contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
+        <a href="#login" class="login-link" data-open-login>Login</a>
         <a href="cart.html" class="cart-btn" aria-label="Cart">
           <span class="cart-icon">🛒</span>
           <span class="cart-count" id="cart-count">0</span>
         </a>
-        <a href="#" class="order-btn" id="orderNowBtn" onclick="showSection('menu'); return false;">Order Now</a>
+        <a href="menu.html" class="order-btn" id="orderNowBtn">Order Now</a>
       </div>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -38,97 +40,127 @@
   </header>
 
   <!-- Home Section -->
-  <section id="home" class="page-section active">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-bg-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
-      </div>
-      <div class="hero-content">
-        <span class="hero-badge">Freshly Brewed ☕</span>
-        <h1 class="hero-title">QUEUE-TEA <span>HEAVEN</span> CAFÉ</h1>
-        <p class="hero-subtitle">Welcome to Queue-Tea Heaven Café! Enjoy your favorite milk tea, frappes, coffee, and refreshing non-coffee drinks. Every sip brings happiness!</p>
-        <div class="hero-actions">
-          <a href="#" class="btn btn-primary btn-large" onclick="showSection('menu'); return false;">View Menu</a>
-          <a href="#" class="btn btn-outline btn-large" onclick="openLoginModal(); return false;">Login</a>
-          <a href="#" class="btn btn-outline btn-large" onclick="showSection('about'); return false;">About Us</a>
+  <section id="home" class="page-section active qh-home">
+    <section class="qh-hero" aria-labelledby="qh-hero-title">
+      <div class="qh-hero-copy">
+        <p class="qh-script">Welcome to <span aria-hidden="true">♡</span></p>
+        <p class="qh-eyebrow">QUEUE-TEA HEAVEN CAFÉ</p>
+        <h1 id="qh-hero-title">QUEUE-TEA<br>HEAVEN CAFÉ</h1>
+        <p class="qh-hero-tagline">Every Sip Brings Happiness!</p>
+        <p class="qh-hero-description">Enjoy your favorite milk tea, frappes, coffee, and refreshing non-coffee drinks.</p>
+        <div class="qh-hero-actions">
+          <a href="#menu" class="qh-button qh-button-dark" data-section-link="menu">View Menu <span aria-hidden="true">→</span></a>
+          <a href="#about" class="qh-button qh-button-light" data-section-link="about">About Us</a>
         </div>
       </div>
-      <div class="hero-image">
-        <div class="coffee-cup">
-          <div class="cup"></div>
-          <div class="cup-fill"></div>
-          <div class="foam"></div>
-          <div class="latte-art"></div>
-          <div class="steam"></div>
-          <div class="steam steam-2"></div>
-          <div class="steam steam-3"></div>
-        </div>
-        <div class="cookies">
-          <div class="cookie"></div>
-          <div class="cookie cookie-2"></div>
-          <div class="cookie cookie-3"></div>
-        </div>
+      <div class="qh-hero-art">
+        <img class="qh-hero-composition" src="assets/hero-drink-scene.jpg" alt="Queue-Tea drinks with splashing milk">
+        <span class="qh-art-note">Made with<br>love <span aria-hidden="true">♡</span></span>
       </div>
     </section>
 
-    <!-- Stats -->
-    <section class="stats-section">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-icon">🥇</div>
-            <div class="stat-number" data-target="500">0</div>
-            <div class="stat-label">Happy Customers</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-icon">🥤</div>
-            <div class="stat-number" data-target="18">0</div>
-            <div class="stat-label">Signature Drinks</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-icon">⭐</div>
-            <div class="stat-number" data-target="5">0</div>
-            <div class="stat-label">Star Rating</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-icon">⏰</div>
-            <div class="stat-number" data-target="6">0</div>
-            <div class="stat-label">Years Serving</div>
-          </div>
-        </div>
+    <div class="qh-benefits" aria-label="What makes Queue-Tea special">
+      <div class="qh-benefit"><span aria-hidden="true">✿</span><p><strong>Premium Ingredients</strong><small>Freshly selected</small></p></div>
+      <div class="qh-benefit"><span aria-hidden="true">◇</span><p><strong>Delicious Quality</strong><small>Made to satisfy</small></p></div>
+      <div class="qh-benefit"><span aria-hidden="true">♡</span><p><strong>Made with Love</strong><small>In every cup</small></p></div>
+      <div class="qh-benefit"><span aria-hidden="true">↗</span><p><strong>Friendly Service</strong><small>Always here for you</small></p></div>
+    </div>
+
+    <section class="qh-menu-preview" aria-labelledby="qh-menu-title">
+      <div class="qh-menu-intro">
+        <p class="qh-script" id="qh-menu-title">Our Menu <span aria-hidden="true">✦</span></p>
+        <h2>A delightful selection</h2>
+        <p>of drinks for every mood.</p>
+        <a href="#menu" class="qh-text-link" data-section-link="menu">Explore Full Menu <span aria-hidden="true">→</span></a>
+      </div>
+      <a href="#menu" class="qh-category-card" data-section-link="menu">
+        <img src="assets/drinks/classic-milk-tea.jpg" alt="Classic milk tea with tapioca pearls">
+        <span class="qh-category-label"><strong>Milk Tea</strong><small>Rich &amp; creamy</small></span>
+      </a>
+      <a href="#menu" class="qh-category-card" data-section-link="menu">
+        <img src="assets/drinks/mocha.jpg" alt="Mocha coffee drink">
+        <span class="qh-category-label"><strong>Coffee</strong><small>Bold &amp; energizing</small></span>
+      </a>
+      <a href="#menu" class="qh-category-card" data-section-link="menu">
+        <img src="assets/drinks/java-chip.jpg" alt="Java chip frappe">
+        <span class="qh-category-label"><strong>Frappes</strong><small>Cool &amp; indulgent</small></span>
+      </a>
+      <a href="#menu" class="qh-category-card" data-section-link="menu">
+        <img src="assets/drinks/iced-peach-tea.jpg" alt="Iced peach tea with fresh fruit">
+        <span class="qh-category-label"><strong>Refreshers</strong><small>Fruity &amp; refreshing</small></span>
+      </a>
+    </section>
+
+    <section class="qh-story-about" aria-label="About our café">
+      <a href="#about" class="qh-story-card" data-section-link="about">
+        <img src="assets/cafe-interior.jpg" alt="Warm Queue-Tea Heaven Café interior">
+      </a>
+      <div class="qh-about-card">
+        <p class="qh-script">About Our Café <span aria-hidden="true">♡</span></p>
+        <h2>More Than Just Drinks</h2>
+        <p>Queue-Tea Heaven Café is a cozy place for handcrafted drinks and happy moments. Every visit is made a little more special.</p>
+        <a href="#about" class="qh-text-link" data-section-link="about">Learn More <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <!-- Featured -->
-    <section class="featured-section">
-      <div class="container">
-        <div class="section-header center">
-          <h2 class="section-title">Featured Drinks</h2>
-          <p class="section-desc">Our most loved beverages</p>
+    <section class="qh-bottom-row" aria-label="Connect with Queue-Tea Heaven Café">
+      <div class="qh-love-section" aria-labelledby="qh-love-title">
+        <div class="qh-love-heading">
+          <p class="qh-script">What Our Customers Say <span aria-hidden="true">♡</span></p>
         </div>
-        <div class="featured-grid" id="featuredGrid">
-          <!-- Featured products injected by JS -->
+        <div class="qh-love-grid">
+          <article class="qh-love-card">
+            <img class="qh-avatar" src="assets/reviewer-angelica.jpg" alt="Angelica">
+            <div><div class="qh-stars">★★★★★</div><strong>The best milk tea in town! Highly recommended!</strong><small>Angelica D.</small></div>
+          </article>
+          <article class="qh-love-card">
+            <img class="qh-avatar" src="assets/reviewer-mikaela.jpg" alt="Mikaela">
+            <div><div class="qh-stars">★★★★★</div><strong>So delicious and aesthetic. Will definitely come back!</strong><small>Mikaela S.</small></div>
+          </article>
+          <article class="qh-love-card">
+            <img class="qh-avatar" src="assets/reviewer-trisha.jpg" alt="Trisha">
+            <div><div class="qh-stars">★★★★★</div><strong>Love the cozy ambiance and quality drinks!</strong><small>Trisha M.</small></div>
+          </article>
         </div>
+      </div>
+      <div class="qh-contact-card">
+        <p class="qh-script">Let's Connect!</p>
+        <h2>We'd love to hear from you.</h2>
+        <p>Have questions or suggestions? We're here for you.</p>
+        <a href="mailto:queue-tea@gmail.com" class="qh-small-button">Contact Us <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="qh-updates-card">
+        <h2>Stay Updated!</h2>
+        <p>Say hello and get the latest café news.</p>
+        <form class="qh-update-form">
+          <label class="sr-only" for="updatesEmail">Email address</label>
+          <input id="updatesEmail" type="email" placeholder="Enter your email address">
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
       </div>
     </section>
   </section>
 
   <!-- Menu Section -->
   <section id="menu" class="page-section">
-    <div class="container">
-      <div class="section-header center">
-        <h2 class="section-title">Our Menu</h2>
-        <p class="section-desc">Freshly crafted beverages for every mood.</p>
+    <div class="qh-menu-hero">
+      <div class="qh-menu-hero-copy">
+        <p class="qh-script">Sip. Smile. Repeat. <span aria-hidden="true">♡</span></p>
+        <h1>Our Menu</h1>
+        <p>Discover handcrafted drinks made with love.</p>
       </div>
+      <img src="assets/drinks/caramel-macchiato.png" alt="Caramel macchiato topped with whipped cream">
+    </div>
+    <div class="container qh-menu-content">
+      <h2 class="qh-menu-section-title">Find your favorite</h2>
+      <label class="menu-search-label" for="menuSearch">Search the menu</label>
+      <input id="menuSearch" class="menu-search" type="search" placeholder="Try caramel, matcha, or milk tea">
       <div class="menu-filters">
         <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Milk Tea">Milk Tea</button>
         <button class="filter-btn" data-category="Coffee">Coffee</button>
         <button class="filter-btn" data-category="Frappes">Frappes</button>
-        <button class="filter-btn" data-category="Milk Tea">Milk Tea</button>
-        <button class="filter-btn" data-category="Non-Coffee">Non-Coffee</button>
+        <button class="filter-btn" data-category="Non-Coffee">Refreshers</button>
       </div>
       <div class="menu-grid" id="menuGrid">
         <!-- Products injected by JS -->
@@ -138,11 +170,16 @@
 
   <!-- About Section -->
   <section id="about" class="page-section">
-    <div class="container">
-      <div class="page-hero">
-        <h1 class="page-title">About Us</h1>
-        <p class="page-subtitle">Our story, our passion, our café.</p>
+    <div class="qh-about-feature">
+      <div class="qh-about-copy">
+        <p class="qh-script">More Than Just Tea <span aria-hidden="true">♡</span></p>
+        <h1>About Us</h1>
+        <p>At Queue-Tea Heaven Café, every cup tells a story — a story of happiness, comfort, and good vibes. Our café was born from a simple dream: to bring people together through delicious drinks and cozy moments.</p>
+        <a href="#contact" class="qh-button qh-button-dark" data-section-link="contact">Get in touch <span aria-hidden="true">→</span></a>
       </div>
+      <img src="assets/drinks/cafe-latte.jpg" alt="Queue-Tea Café latte made fresh to order">
+    </div>
+    <div class="container">
       <section class="about section">
         <div class="container">
           <div class="section-header center">
@@ -152,21 +189,19 @@
           <div class="about-grid">
           <div class="about-card">
             <div class="card-icon">
-              <img src="COFFE SERIES/CAFE.jpg" alt="Quality Ingredients icon">
+              <img src="assets/drinks/cafe-latte.jpg" alt="Quality Ingredients icon">
             </div>
             <h3>Quality Ingredients</h3>
             <p>We use only the finest tea leaves, coffee beans, and fresh ingredients to craft every beverage.</p>
           </div>
           <div class="about-card">
-            <div class="card-icon">
-              <img src="MILKTEA SERIES/Classic.jpg" alt="Handcrafted Drinks icon">
-            </div>
+            <div class="card-icon" style="font-size:2rem;">🧋</div>
             <h3>Handcrafted Drinks</h3>
             <p>Every drink is made fresh to order by our skilled baristas with care and precision.</p>
           </div>
           <div class="about-card">
             <div class="card-icon">
-              <img src="NON-COFFEE DRINKS/Iced Peach Tea.jpg" alt="Made with Love icon">
+              <img src="assets/drinks/iced-peach-tea.jpg" alt="Made with Love icon">
             </div>
             <h3>Made with Love</h3>
             <p>Happiness is at the heart of everything we serve. Come experience Queue-Tea Heaven.</p>
@@ -217,28 +252,36 @@
             <span class="info-icon">📍</span>
             <div>
               <h4>Visit Us</h4>
-              <p>Queue-Tea Heaven Café<br>Programming Street, HelloWorld City</p>
-            </div>
-          </div>
-          <div class="info-item">
-            <span class="info-icon">📞</span>
-            <div>
-              <h4>Call Us</h4>
-              <p>+63 912 345 6789</p>
+              <p>Davao City, Philippines</p>
             </div>
           </div>
           <div class="info-item">
             <span class="info-icon">✉️</span>
             <div>
               <h4>Email Us</h4>
-              <p>hello@queuteaheaven.com</p>
+              <p><a href="mailto:queue-tea@gmail.com">queue-tea@gmail.com</a></p>
             </div>
           </div>
           <div class="info-item">
-            <span class="info-icon">🕒</span>
+            <span class="info-icon"><img src="assets/brand-mark.png" alt=""></span>
+            <div>
+              <h4>Call Us</h4>
+              <p>+63 912 345 6789</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon"><img src="assets/brand-mark.png" alt=""></span>
             <div>
               <h4>Hours</h4>
-              <p>Mon - Fri: 8:00 AM - 10:00 PM<br>Sat - Sun: 9:00 AM - 11:00 PM</p>
+              <p>Mon - Sun: 9:00 AM - 10:00 PM</p>
+            </div>
+          </div>
+          <div class="contact-social">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#" class="social-link">Facebook</a>
+              <a href="#" class="social-link">Instagram</a>
+              <a href="#" class="social-link">TikTok</a>
             </div>
           </div>
         </div>
@@ -268,21 +311,26 @@
     </div>
   </section>
 
-  <footer class="footer">
+  <footer class="footer qh-footer">
     <div class="footer-content">
       <div class="footer-brand">
-        <div class="brand-icon">☕</div>
+        <div class="brand-icon"><img src="assets/brand-mark.png" alt=""></div>
         <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
         <p class="footer-tagline">Happiness in every sip.</p>
       </div>
       <div class="footer-links">
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="#" onclick="showSection('home')">Home</a></li>
-          <li><a href="#" onclick="showSection('menu')">Menu</a></li>
-          <li><a href="#" onclick="showSection('about')">About Us</a></li>
-          <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+          <li><a href="#home" data-section-link="home">Home</a></li>
+          <li><a href="#menu" data-section-link="menu">Menu</a></li>
+          <li><a href="#about" data-section-link="about">About Us</a></li>
+          <li><a href="#contact" data-section-link="contact">Contact</a></li>
         </ul>
+      </div>
+      <div class="qh-footer-contact">
+        <h4>Contact Us</h4>
+        <a href="mailto:queue-tea@gmail.com">queue-tea@gmail.com</a>
+        <p>Davao City, Philippines</p>
       </div>
       <div class="footer-staff">
         <h4>Login</h4>
@@ -299,13 +347,12 @@
 
   <script src="js/main.js"></script>
   <script src="js/menu.js"></script>
-
   <!-- Login Modal -->
   <div class="login-modal-overlay" id="loginModal">
     <div class="login-modal">
       <div class="login-modal-header">
         <h2>Login</h2>
-        <button class="login-modal-close" onclick="closeLoginModal()">&times;</button>
+        <button class="login-modal-close" data-close-login aria-label="Close login dialog">&times;</button>
       </div>
       <div class="login-modal-content">
         <h3>Choose Account Type</h3>

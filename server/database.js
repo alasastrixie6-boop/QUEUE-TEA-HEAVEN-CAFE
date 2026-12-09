@@ -2,7 +2,7 @@ const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
 const bcrypt = require('bcryptjs');
 
-const dbPath = path.join(__dirname, 'queue_tea.db');
+const dbPath = process.env.QT_DATABASE_PATH || path.join(__dirname, 'queue_tea.db');
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
@@ -69,6 +69,12 @@ db.serialize(() => {
     quantity INTEGER NOT NULL DEFAULT 1,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (product_id) REFERENCES products(id)
+  )`);
+
+  db.run(`CREATE TABLE IF NOT EXISTS settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    value TEXT NOT NULL,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
 });
 

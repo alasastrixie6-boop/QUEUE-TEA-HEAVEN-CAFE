@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUEUE-TEA HEAVEN CAFÉ | Your Daily Dose of Happiness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="#" class="logo" aria-label="Queue-Tea Heaven Café home">
+        <img src="assets/logo.jpg" alt="Queue-Tea Heaven Café logo" class="logo-img">
+        <span class="logo-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#drinks" class="nav-link">Menu</a></li>
+          <li><a href="#best-sellers" class="nav-link">About Us</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#drinks" class="btn btn-primary">Order Now</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-label">WELCOME TO QUEUE-TEA HEAVEN CAFÉ</span>
+          <h1 class="hero-title" id="hero-heading">Your Daily Dose of Happiness.</h1>
+          <p class="hero-description">Discover your favorite coffee, frappes, milk tea, and refreshing drinks made to brighten your day.</p>
+          <div class="hero-actions">
+            <a href="#drinks" class="btn btn-primary btn-large">Explore Our Menu</a>
+            <a href="#about" class="hero-link">Discover More <span class="hero-link-arrow">→</span></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="drink-stage">
+            <div class="drink-shadow"></div>
+            <img src="assets/caramel.jpg" alt="Signature iced caramel drink" class="hero-drink">
+            <div class="drink-decoration decoration-1"></div>
+            <div class="drink-decoration decoration-2"></div>
+            <div class="drink-decoration decoration-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drink Categories -->
+    <section class="categories" id="drinks" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Explore</span>
+          <h2 class="section-title" id="categories-heading">Explore Our Drinks</h2>
+          <p class="section-description">Four curated series crafted for every mood and moment.</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card" tabindex="0">
+            <div class="category-image-wrap">
+              <img src="assets/caramel.jpg" alt="Coffee Series drinks" class="category-image">
+              <div class="category-image-glare"></div>
+            </div>
+            <div class="category-body">
+              <h3 class="category-title">Coffee Series</h3>
+              <p class="category-description">Rich espresso blends and velvety lattes for the true coffee lover.</p>
+              <span class="category-link">View Series <span class="category-arrow">→</span></span>
+            </div>
+          </article>
+
+          <article class="category-card" tabindex="0">
+            <div class="category-image-wrap">
+              <img src="assets/chocolate.jpg" alt="Frappes Series drinks" class="category-image">
+              <div class="category-image-glare"></div>
+            </div>
+            <div class="category-body">
+              <h3 class="category-title">Frappes Series</h3>
+              <p class="category-description">Iced blended treats with whipped cream and sweet indulgence.</p>
+              <span class="category-link">View Series <span class="category-arrow">→</span></span>
+            </div>
+          </article>
+
+          <article class="category-card" tabindex="0">
+            <div class="category-image-wrap">
+              <img src="assets/classic.jpg" alt="Milk Tea Series drinks" class="category-image">
+              <div class="category-image-glare"></div>
+            </div>
+            <div class="category-body">
+              <h3 class="category-title">Milk Tea Series</h3>
+              <p class="category-description">Creamy pearl milk teas brewed with premium tea leaves.</p>
+              <span class="category-link">View Series <span class="category-arrow">→</span></span>
+            </div>
+          </article>
+
+          <article class="category-card" tabindex="0">
+            <div class="category-image-wrap">
+              <img src="assets/matcha-latte.jpg" alt="Non-Coffee Drinks" class="category-image">
+              <div class="category-image-glare"></div>
+            </div>
+            <div class="category-body">
+              <h3 class="category-title">Non-Coffee Drinks</h3>
+              <p class="category-description">Refreshing fruit teas, matcha, and chocolate favorites.</p>
+              <span class="category-link">View Series <span class="category-arrow">→</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="best-sellers" id="best-sellers" aria-labelledby="best-sellers-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Customer Favorites</span>
+          <h2 class="section-title" id="best-sellers-heading">Our Best Sellers</h2>
+          <p class="section-description">The drinks our community can't get enough of.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="assets/caramel.jpg" alt="Iced Caramel Macchiato" class="product-image">
+              <div class="product-image-glare"></div>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Iced Caramel Macchiato</h3>
+              <p class="product-description">Espresso, milk, and a drizzle of golden caramel over ice.</p>
+              <span class="product-price">₱135</span>
+              <a href="#" class="product-btn">View Drink <span class="product-arrow">→</span></a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="assets/classic.jpg" alt="Classic Pearl Milk Tea" class="product-image">
+              <div class="product-image-glare"></div>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Classic Pearl Milk Tea</h3>
+              <p class="product-description">Creamy black tea with chewy tapioca pearls.</p>
+              <span class="product-price">₱110</span>
+              <a href="#" class="product-btn">View Drink <span class="product-arrow">→</span></a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="assets/chocolate.jpg" alt="Chocolate Frappe" class="product-image">
+              <div class="product-image-glare"></div>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Chocolate Frappe</h3>
+              <p class="product-description">Iced blended chocolate with whipped cream topping.</p>
+              <span class="product-price">₱145</span>
+              <a href="#" class="product-btn">View Drink <span class="product-arrow">→</span></a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="assets/matcha-latte.jpg" alt="Iced Matcha Latte" class="product-image">
+              <div class="product-image-glare"></div>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Iced Matcha Latte</h3>
+              <p class="product-description">Ceremonial matcha blended with cold milk over ice.</p>
+              <span class="product-price">₱130</span>
+              <a href="#" class="product-btn">View Drink <span class="product-arrow">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional Section -->
+    <section class="promo" aria-labelledby="promo-heading">
+      <div class="container promo-grid">
+        <div class="promo-content">
+          <span class="promo-kicker">Something Special</span>
+          <h2 class="promo-title" id="promo-heading">Something Special in Every Sip.</h2>
+          <p class="promo-description">From sunrise to midnight, our handcrafted beverages are made to elevate your everyday.</p>
+          <a href="#drinks" class="btn btn-primary btn-large">Explore Our Menu</a>
+        </div>
+        <div class="promo-visual">
+          <div class="promo-stage">
+            <div class="promo-shadow"></div>
+            <img src="assets/mocha.jpg" alt="Mocha promotional drink" class="promo-image">
+            <div class="promo-decoration decoration-1"></div>
+            <div class="promo-decoration decoration-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-stage">
+            <div class="about-shadow"></div>
+            <img src="assets/logo.jpg" alt="Café interior" class="about-image">
+            <div class="about-decoration decoration-1"></div>
+            <div class="about-decoration decoration-2"></div>
+          </div>
+        </div>
+        <div class="about-content">
+          <span class="about-kicker">Our Story</span>
+          <h2 class="about-title" id="about-heading">A Little Heaven in Every Sip.</h2>
+          <p class="about-description">Queue-Tea Heaven Café was founded on a simple belief: every cup should bring a moment of joy. We source premium tea leaves, specialty coffee beans, and fresh ingredients to craft drinks that taste like happiness.</p>
+          <p class="about-description">From our baristas to your table, we pour care into every sip. Welcome to your daily dose of heaven.</p>
+          <a href="#contact" class="btn btn-outline">Visit Us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact" aria-label="Footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <img src="assets/logo.jpg" alt="Queue-Tea Heaven Café logo" class="footer-logo-img">
+          <span class="footer-logo-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</span>
+        </a>
+        <p class="footer-tagline">Premium handcrafted beverages made to brighten your day, one sip at a time.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook"><span class="social-icon">f</span></a>
+          <a href="#" class="social-link" aria-label="Instagram"><span class="social-icon">▭</span></a>
+          <a href="#" class="social-link" aria-label="TikTok"><span class="social-icon">♪</span></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-list">
+          <li><a href="#home" class="footer-link">Home</a></li>
+          <li><a href="#drinks" class="footer-link">Menu</a></li>
+          <li><a href="#about" class="footer-link">About Us</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4 class="footer-heading">Contact Us</h4>
+        <ul class="footer-list">
+          <li class="footer-contact-item">
+            <span class="contact-icon">📍</span>
+            <span>Programming Street, HelloWorld City</span>
+          </li>
+          <li class="footer-contact-item">
+            <span class="contact-icon">📞</span>
+            <span>+63 912 345 6789</span>
+          </li>
+          <li class="footer-contact-item">
+            <span class="contact-icon">✉️</span>
+            <span>hello@queuteaheaven.com</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="footer-copyright">&copy; 2026 QUEUE-TEA HEAVEN CAFÉ. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ const FALLBACK_PRODUCTS = [
   { id: 2, name: 'Java Chip', category: 'Frappes', price: 135, image: 'FRAPPES SERIES/Java Chip.jpg', description: 'Coffee frappe with chocolate chips', quantity: 50, available: true },
   { id: 3, name: 'Iced Peach Tea', category: 'Non-Coffee', price: 95, image: 'NON-COFFEE DRINKS/Iced Peach Tea.jpg', description: 'Iced peach tea', quantity: 50, available: true },
   { id: 4, name: 'Mocha', category: 'Coffee', price: 120, image: 'COFFE SERIES/MOCHA.jpg', description: 'Coffee blended with chocolate', quantity: 50, available: true },
-  { id: 5, name: 'Caramel', category: 'Coffee', price: 115, image: 'COFFE SERIES/CARAMEL.jpg', description: 'Coffee with caramel swirl', quantity: 50, available: true },
+  { id: 5, name: 'Caramel Macchiato', category: 'Coffee', price: 115, image: 'COFFE SERIES/CARAMEL.jpg', description: 'Espresso, chilled milk, and a rich caramel drizzle', quantity: 50, available: true },
   { id: 6, name: 'Cookies and Cream', category: 'Frappes', price: 130, image: 'FRAPPES SERIES/Cookies and Cream.jpg', description: 'Cookies and cream frappe', quantity: 50, available: true },
   { id: 7, name: 'Matcha', category: 'Frappes', price: 130, image: 'FRAPPES SERIES/Matcha.jpg', description: 'Matcha frappe', quantity: 50, available: true },
   { id: 8, name: 'Brown Sugar Pearl', category: 'Milk Tea', price: 120, image: 'MILKTEA SERIES/Brown sugar pearl.jpg', description: 'Milk tea with brown sugar pearls', quantity: 50, available: true },
@@ -22,16 +22,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.getElementById('menuGrid');
   const featuredGrid = document.getElementById('featuredGrid');
   const filterBtns = document.querySelectorAll('.filter-btn');
+  const searchInput = document.getElementById('menuSearch');
+  let activeCategory = 'all';
 
-  // Load products from localStorage (admin saves here) or fallback
-  let products = [];
-  const stored = localStorage.getItem('qt_products');
-  if (stored) {
-    try { products = JSON.parse(stored); } catch (e) { products = FALLBACK_PRODUCTS; }
-  } else {
-    products = FALLBACK_PRODUCTS;
-    localStorage.setItem('qt_products', JSON.stringify(products));
+  let products;
+  try {
+    products = await window.qtApiRequest('/api/products');
+    if (!Array.isArray(products)) throw new Error('The menu response was not valid.');
+  } catch (error) {
+    if (error.status !== 404 && !error.isNetworkError) {
+      grid.innerHTML = `<p class="menu-load-error">Unable to load the menu: ${escapeHtml(error.message)}</p>`;
+      return;
+    }
+    products = FALLBACK_PRODUCTS.map((product) => ({ ...product }));
   }
+  products = products.map((product) => ({
+    ...product,
+    available: product.available === 0 ? false : product.available !== false
+  }));
 
   renderProducts('all', false);
   renderFeatured(products);
@@ -48,7 +56,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       card.style.animationDelay = (index * 0.1) + 's';
       card.innerHTML = `
         <div class="featured-image">
-          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:3rem;\\'>🥤</div>';">
+          <img src="${escapeHtml(window.qtCart.imageSrc(product.image))}" alt="${escapeHtml(product.name)}" loading="lazy">
           <div class="featured-badge">Featured</div>
         </div>
         <div class="featured-info">
@@ -58,12 +66,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>
       `;
       featuredGrid.appendChild(card);
+      addImageFallback(card.querySelector('img'));
     });
   }
 
   function renderProducts(category, fromServer) {
+    activeCategory = category;
     grid.innerHTML = '';
-    const filtered = category === 'all' ? products : products.filter((p) => p.category === category);
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const filtered = products.filter((product) => {
+      const matchesCategory = category === 'all' || product.category === category;
+      const searchableText = `${product.name} ${product.category} ${product.description || ''}`.toLowerCase();
+      return matchesCategory && searchableText.includes(query);
+    });
 
     if (filtered.length === 0) {
       grid.innerHTML = '<p style="text-align:center; padding:2rem; color:var(--text-light);">No products found.</p>';
@@ -77,7 +92,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const isAvailable = product.available !== false;
       card.innerHTML = `
         <div class="product-image">
-          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:3rem;\\'>🥤</div>';">
+          <img src="${escapeHtml(window.qtCart.imageSrc(product.image))}" alt="${escapeHtml(product.name)}" loading="lazy">
           <div class="product-price-badge">${formatPrice(product.price)}</div>
           ${!isAvailable ? '<div class="unavailable-badge">Unavailable</div>' : ''}
         </div>
@@ -103,6 +118,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>
       `;
       grid.appendChild(card);
+      addImageFallback(card.querySelector('img'));
     });
 
     grid.querySelectorAll('.btn-add').forEach((btn) => {
@@ -185,10 +201,23 @@ document.addEventListener('DOMContentLoaded', async () => {
       renderProducts(btn.getAttribute('data-category'));
     });
   });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => renderProducts(activeCategory));
+  }
 });
 
 function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
+}
+
+function addImageFallback(image) {
+  image.addEventListener('error', (event) => {
+    const placeholder = document.createElement('div');
+    placeholder.className = 'image-fallback';
+    placeholder.textContent = '🥤';
+    event.currentTarget.replaceWith(placeholder);
+  }, { once: true });
 }

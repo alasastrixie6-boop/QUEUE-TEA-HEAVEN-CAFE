@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "entryPath": ".open-design/courtyard-at-dusk-3d-scene/courtyard-at-dusk-3d-scene.html",
+      "title": "Courtyard at dusk — 3D scene",
+      "skillId": "od:prototype:3d-scene:example",
+      "date": "2026-12-09T14:37:53.125Z",
+      "signature": {
+        "accent": "#f0a84a",
+        "displayFont": "Fraunces",
+        "bodyFont": "Inter",
+        "theme": "dark",
+        "hero": "centred"
+      }
+    }
+  ]
+}
