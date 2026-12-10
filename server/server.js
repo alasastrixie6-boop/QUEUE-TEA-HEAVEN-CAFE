@@ -20,7 +20,10 @@ const sessionStoreOptions = process.env.QT_SESSION_DATABASE_PATH
   : { db: 'sessions.sqlite', dir: __dirname };
 
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || '*',
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
