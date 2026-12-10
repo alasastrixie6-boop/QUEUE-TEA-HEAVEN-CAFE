@@ -129,7 +129,7 @@ app.post('/login', async (req, res) => {
       req.session.staffName = staff.name;
       req.session.staffUsername = staff.username;
       req.session.staffRole = staff.role;
-      return res.json({ success: true, redirect: '/admin/dashboard', staff: { name: staff.name, username: staff.username } });
+      return res.json({ success: true, redirect: 'admin/dashboard.html', staff: { name: staff.name, username: staff.username } });
     });
   } catch (err) {
     console.error(err);
@@ -165,7 +165,7 @@ app.post('/api/customer/login', async (req, res) => {
       req.session.customerId = customer.id;
       req.session.customerName = customer.name;
       req.session.customerEmail = customer.email;
-      return res.json({ success: true, redirect: '/customer-orders.html', customer: { id: customer.id, name: customer.name, email: customer.email } });
+      return res.json({ success: true, redirect: 'customer-orders.html', customer: { id: customer.id, name: customer.name, email: customer.email } });
     });
   } catch (err) {
     console.error(err);
@@ -204,7 +204,7 @@ app.post('/api/customer/register', async (req, res) => {
       req.session.customerId = result.id;
       req.session.customerName = name;
       req.session.customerEmail = email;
-      return res.json({ success: true, redirect: '/customer-orders.html', customer: { id: result.id, name, email } });
+      return res.json({ success: true, redirect: 'customer-orders.html', customer: { id: result.id, name, email } });
     });
   } catch (err) {
     console.error(err);
@@ -224,7 +224,7 @@ app.post('/api/customer/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) return res.status(500).json({ error: 'Logout failed' });
     res.clearCookie('qt_session');
-    return res.json({ success: true, redirect: '/customer-login.html' });
+    return res.json({ success: true, redirect: 'customer-login.html' });
   });
 });
 
@@ -246,7 +246,7 @@ app.post('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) return res.status(500).json({ error: 'Logout failed' });
     res.clearCookie('qt_session');
-    return res.json({ success: true, redirect: '/login' });
+    return res.json({ success: true, redirect: 'login.html' });
   });
 });
 
