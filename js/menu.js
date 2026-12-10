@@ -30,10 +30,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     products = await window.qtApiRequest('/api/products');
     if (!Array.isArray(products)) throw new Error('The menu response was not valid.');
   } catch (error) {
-    if (error.status !== 404 && !error.isNetworkError) {
-      grid.innerHTML = `<p class="menu-load-error">Unable to load the menu: ${escapeHtml(error.message)}</p>`;
-      return;
-    }
     products = FALLBACK_PRODUCTS.map((product) => ({ ...product }));
   }
   products = products.map((product) => ({
