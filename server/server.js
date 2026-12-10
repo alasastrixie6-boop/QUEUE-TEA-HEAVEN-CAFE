@@ -12,6 +12,12 @@ const { validateStaff, seedStaff } = require('./auth');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+const allowedOrigins = new Set([
+  'https://alasastrixie6-boop.github.io',
+  'http://localhost:3001',
+  'http://127.0.0.1:3001',
+  ...(process.env.FRONTEND_URL || '').split(',').map((origin) => origin.trim()).filter(Boolean)
+]);
 const sessionStoreOptions = process.env.QT_SESSION_DATABASE_PATH
   ? {
       db: path.basename(process.env.QT_SESSION_DATABASE_PATH),
@@ -21,7 +27,10 @@ const sessionStoreOptions = process.env.QT_SESSION_DATABASE_PATH
 
 app.use(helmet());
 app.use(cors({
-  origin: process.env.FRONTEND_URL || '*',
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error(`Origin is not allowed by CORS: ${origin}`));
+  },
   credentials: true
 }));
 app.use(express.json());
@@ -36,7 +45,7 @@ app.use(session({
   cookie: {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: 1000 * 60 * 60 * 24 // 24 hours
   },
   name: 'qt_session'
@@ -598,7 +607,7 @@ app.use(express.static(path.join(__dirname, '..')));
 // Initialize DB and start
 db.serialize(() => {
   seedStaff().then(() => {
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`QUEUE-TEA HEAVEN CAFÉ server running at http://localhost:${PORT}`);
     });
   }).catch((err) => {
