@@ -1,6 +1,6 @@
 // Shared API base
 // Set this to your deployed backend URL (e.g., 'https://your-backend.onrender.com') for production
-const API_BASE = '';
+const API_BASE = 'https://queue-tea-heaven-cafe.onrender.com';
 
 async function apiRequest(path, options = {}) {
   const headers = { ...(options.headers || {}) };
