@@ -11,6 +11,7 @@ const db = require('./database');
 const { validateStaff, seedStaff } = require('./auth');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3001;
 const allowedOrigins = new Set([
   'https://alasastrixie6-boop.github.io',
@@ -129,7 +130,13 @@ app.post('/login', async (req, res) => {
       req.session.staffName = staff.name;
       req.session.staffUsername = staff.username;
       req.session.staffRole = staff.role;
-      return res.json({ success: true, redirect: 'admin/dashboard.html', staff: { name: staff.name, username: staff.username } });
+      req.session.save((saveError) => {
+        if (saveError) {
+          console.error(saveError);
+          return res.status(500).json({ error: 'Login failed' });
+        }
+        return res.json({ success: true, redirect: 'admin/dashboard.html', staff: { name: staff.name, username: staff.username } });
+      });
     });
   } catch (err) {
     console.error(err);
@@ -165,7 +172,13 @@ app.post('/api/customer/login', async (req, res) => {
       req.session.customerId = customer.id;
       req.session.customerName = customer.name;
       req.session.customerEmail = customer.email;
-      return res.json({ success: true, redirect: 'customer-orders.html', customer: { id: customer.id, name: customer.name, email: customer.email } });
+      req.session.save((saveError) => {
+        if (saveError) {
+          console.error(saveError);
+          return res.status(500).json({ error: 'Login failed' });
+        }
+        return res.json({ success: true, redirect: 'customer-orders.html', customer: { id: customer.id, name: customer.name, email: customer.email } });
+      });
     });
   } catch (err) {
     console.error(err);
