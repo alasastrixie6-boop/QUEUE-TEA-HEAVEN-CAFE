@@ -4,10 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Customer Login - QUEUE-TEA HEAVEN CAFÉ</title>
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/login.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 </head>
 <body>
+  <header class="header">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="brand-icon"><img src="assets/brand-mark.png" alt="Queue-Tea Heaven Café logo"></div>
+        <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link">Menu</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="customer-login.html" class="login-link">Login</a>
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="menu.html" class="order-btn">Order Now</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+  </header>
+
   <div class="login-page">
     <div class="login-container">
       <div class="login-brand">
@@ -67,6 +96,34 @@
           <p>Just browsing? <a href="menu.html">Browse the menu</a></p>
         </div>
       </div>
+
+      <footer class="footer">
+        <div class="container footer-content">
+          <div class="footer-brand">
+            <div class="brand-icon"><img src="assets/brand-mark.png" alt="Queue-Tea Heaven Café logo"></div>
+            <div class="brand-text">QUEUE-TEA <span>HEAVEN</span> CAFÉ</div>
+            <p class="footer-tagline">Happiness in every sip.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="menu.html">Menu</a></li>
+              <li><a href="about.html">About Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-staff">
+            <h4>Login</h4>
+            <ul>
+              <li><a href="login.html">Staff Login</a></li>
+              <li><a href="customer-login.html" class="active">Customer Login</a></li>
+            </ul>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2026 QUEUE-TEA HEAVEN CAFÉ. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 

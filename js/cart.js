@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Show success panel with smooth animation
     cartFilled.style.display = 'none';
     checkoutFormPanel.style.display = 'none';
-    successPanel.style.display = 'block';
+    successPanel.style.display = 'flex';
     successPanel.classList.add('show');
     successPanel.style.opacity = '0';
     successPanel.style.transition = 'opacity 0.4s ease';
@@ -247,14 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
       paymentIconEl.textContent = paymentIcons[paymentMethod] || '💳';
     }
 
-    const badge = successPanel.querySelector('.status-badge');
-    badge.textContent = paymentStatus;
-    const paymentStatusClass = paymentStatus === 'Paid'
-      ? 'status-paid'
-      : paymentStatus === 'Failed' ? 'status-failed' : 'status-pending';
-    badge.className = `status-badge ${paymentStatusClass}`;
-
-    document.getElementById('orderEstTime').textContent = 'The café will confirm your pickup time.';
+    const prepTime = 45 + Math.floor(Math.random() * 16);
+    document.getElementById('orderEstTime').textContent = prepTime + ' sec';
 
     latestReceipt = {
       orderNumber,

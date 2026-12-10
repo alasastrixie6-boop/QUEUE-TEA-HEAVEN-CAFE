@@ -427,7 +427,25 @@ img { max-width: 100%; display: block; }
   background: rgba(139, 90, 43, 0.05);
   border: 1px solid rgba(139, 90, 43, 0.1);
 }
-.info-icon { font-size: 1.5rem; }
+.info-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff4e6;
+  color: var(--brown);
+}
+.info-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .info-item h4 { color: var(--brown-dark); margin-bottom: 0.25rem; font-size: 1rem; }
 .contact-social { margin-top: 1.5rem; }
 .contact-social h4 { color: var(--brown-dark); margin-bottom: 0.75rem; font-size: 1rem; }
@@ -917,36 +935,37 @@ img { max-width: 100%; display: block; }
   display: flex;
 }
 .success-card {
-  max-width: 500px;
+  max-width: 300px;
   width: 100%;
   background: var(--white);
   border-radius: var(--radius);
-  padding: 2.5rem;
+  padding: 1rem 0.85rem;
   text-align: center;
   border: 1px solid var(--cream-dark);
   box-shadow: var(--shadow-hover);
   animation: fadeInUp 0.5s ease both;
 }
-.success-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; animation: popIn 0.5s ease 0.2s both; }
+.success-logo { width: 40px; height: 40px; margin: 0 auto 0.4rem; border-radius: 50%; overflow: hidden; border: 2px solid var(--brown); }
+.success-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.success-icon { font-size: 2rem; margin-bottom: 0.4rem; display: block; animation: popIn 0.5s ease 0.2s both; }
 @keyframes popIn {
   0% { transform: scale(0); opacity: 0; }
   50% { transform: scale(1.1); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
-.success-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
-.success-card h2 { color: var(--success); margin-bottom: 0.75rem; font-size: 1.75rem; }
-.success-card p { color: var(--text-light); margin-bottom: 1.5rem; font-size: 1rem; }
+.success-card h2 { color: var(--success); margin-bottom: 0.4rem; font-size: 1.25rem; }
+.success-card p { color: var(--text-light); margin-bottom: 0.75rem; font-size: 0.85rem; }
 .ref-box {
   background: var(--foam);
   border: 2px dashed var(--brown);
   border-radius: 14px;
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
   display: inline-block;
 }
 .ref-value { font-size: 1.25rem; font-weight: 700; color: var(--brown-dark); letter-spacing: 1px; font-family: monospace; }
-.order-details { text-align: left; margin-bottom: 1.5rem; }
-.order-details p { margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--text-dark); }
+.order-details { text-align: center; margin-bottom: 0.75rem; }
+.order-details p { margin-bottom: 0.25rem; font-size: 0.85rem; color: var(--text-dark); }
 .status-badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
@@ -998,7 +1017,8 @@ img { max-width: 100%; display: block; }
   animation: fadeInDown 0.7s ease both;
   flex-shrink: 0;
 }
-.mop-brand-icon { font-size: 1.5rem; margin-bottom: 0.15rem; display: block; }
+.mop-brand-icon { width: 48px; height: 48px; margin: 0 auto 0.5rem; border-radius: 50%; overflow: hidden; border: 2px solid var(--brown); }
+.mop-brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mop-brand-text {
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
@@ -3029,9 +3049,7 @@ body {
 .qh-home { background: #fff3e5; }
 
 .qh-hero {
-  background:
-    radial-gradient(ellipse at 75% 35%, rgba(201, 140, 88, 0.38), transparent 35%),
-    linear-gradient(110deg, #f8e6d0 0 45%, #75401f 45%, #46200f 100%);
+  background: #f8e6d0;
 }
 
 .qh-story-about {
@@ -3215,7 +3233,7 @@ body {
   display: grid;
   width: min(100% - 28px, 1320px);
   min-height: 330px;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: clamp(20px, 5vw, 64px);
   overflow: hidden;
@@ -3226,9 +3244,11 @@ body {
   background:
     radial-gradient(ellipse at 3% 95%, rgba(193, 139, 88, 0.16), transparent 30%),
     #fff4e6;
+  justify-items: center;
+  text-align: center;
 }
 
-.qh-about-copy { max-width: 600px; }
+.qh-about-copy { max-width: 760px; }
 .qh-about-copy .qh-script { margin-bottom: 4px; }
 .qh-about-copy h1 {
   margin: 0 0 12px;

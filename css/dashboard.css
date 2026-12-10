@@ -159,6 +159,8 @@ body {
   margin-bottom: 2rem;
   overflow-x: auto;
   max-width: 100%;
+  max-height: 60vh;
+  overflow-y: auto;
 }
 
 .table-wrap table {
@@ -569,6 +571,10 @@ td:nth-child(3) { white-space: normal; max-width: 260px; }
   animation: fadeIn 180ms ease both;
 }
 
+.admin-view {
+  min-width: 0;
+}
+
 .admin-message {
   position: fixed;
   z-index: 20;
@@ -857,18 +863,39 @@ td:nth-child(3) { white-space: normal; max-width: 260px; }
 }
 
 .table-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  overflow-x: auto;
 }
 
 .table-wrap table {
+  width: 100%;
   min-width: 760px;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.75rem;
+}
+
+#ordersTableWrap table {
+  min-width: 1080px;
+}
+
+#productsTableWrap table {
+  min-width: 820px;
+}
+
+#customersTableWrap table {
+  min-width: 760px;
+}
+
+#recentOrdersWrap table {
+  min-width: 720px;
 }
 
 .table-wrap th {
@@ -1381,5 +1408,137 @@ td:nth-child(3) { white-space: normal; max-width: 260px; }
 
   .settings-panel > form > .form-actions {
     padding: 12px 14px 16px;
+  }
+}
+
+.customer-page-header {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+}
+
+.sidebar-brand .brand-text {
+  color: var(--cream);
+  font-size: 1.4rem;
+}
+
+.sidebar-brand .brand-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  font-size: initial;
+}
+
+.sidebar-brand .brand-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.nav-item .nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item .nav-icon svg,
+.empty-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.empty-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--brown);
+}
+
+.customer-orders-page .admin-layout {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  min-height: 520px;
+  height: auto;
+  overflow: visible;
+}
+
+.customer-orders-page .admin-main {
+  width: 100%;
+  min-height: 520px;
+  margin: 0;
+  overflow: visible;
+  background: var(--foam);
+}
+
+.customer-orders-page .admin-header {
+  margin: 0;
+}
+
+.customer-orders-page .admin-view {
+  width: 100%;
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.customer-orders-page .page-toolbar,
+.customer-orders-page .toolbar-left {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.customer-orders-page .table-wrap {
+  width: min(100%, 1000px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.customer-orders-page #noOrdersMsg {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+  .customer-orders-page .admin-layout {
+    display: block;
+  }
+
+  .customer-orders-page .admin-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .customer-orders-page .sidebar-nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 7px 10px 10px;
+  }
+
+  .customer-orders-page .sidebar-nav .nav-item {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 9px 10px;
+    border-left: 0;
+    font-size: 0.72rem;
+  }
+
+  .customer-orders-page .sidebar-nav .nav-divider,
+  .customer-orders-page .sidebar-footer {
+    display: none;
+  }
+
+  .customer-orders-page .admin-view {
+    padding: 1.25rem 0.75rem 2.5rem;
   }
 }

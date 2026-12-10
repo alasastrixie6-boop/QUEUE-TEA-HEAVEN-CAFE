@@ -52,7 +52,7 @@ async function initializeDashboard() {
   document.getElementById('filterPayment').addEventListener('change', renderOrders);
   document.getElementById('ordersTableWrap').addEventListener('change', handleOrderChange);
   document.getElementById('ordersTableWrap').addEventListener('click', handleOrderClick);
-  document.getElementById('recentOrdersWrap').addEventListener('click', handleOrderClick);
+  document.getElementById('ordersTableWrap').addEventListener('click', handleCompleteClick);
   document.getElementById('exportExcelBtn').addEventListener('click', exportOrdersExcel);
   document.getElementById('exportPdfBtn').addEventListener('click', exportOrdersPdf);
 
@@ -194,11 +194,9 @@ async function loadOrders() {
   try {
     allOrders = await window.qtApiRequest('/api/orders');
     renderOrders();
-    renderRecentOrders();
   } catch (error) {
     showMessage(error.message, 'error');
     document.getElementById('ordersTableWrap').innerHTML = `<p class="empty-note">${escapeHtml(error.message)}</p>`;
-    document.getElementById('recentOrdersWrap').innerHTML = `<p class="empty-note">${escapeHtml(error.message)}</p>`;
     if (error.status === 401) window.location.href = '../login.html';
   }
 }
@@ -240,31 +238,7 @@ function renderOrders() {
               ).join('')}
             </select>
           </td>
-          <td><button type="button" class="btn-sm btn-view" data-order-detail="${order.id}">View</button></td>
-        </tr>`).join('')}
-      </tbody>
-    </table>
-  `;
-}
-
-function renderRecentOrders() {
-  const wrap = document.getElementById('recentOrdersWrap');
-  const recent = allOrders.slice(0, 5);
-  if (!recent.length) {
-    wrap.innerHTML = '<p class="empty-note">No orders yet. New customer orders will show here.</p>';
-    return;
-  }
-  wrap.innerHTML = `
-    <table>
-      <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
-      <tbody>${recent.map((order) => `
-        <tr>
-          <td><strong>${escapeHtml(order.order_number)}</strong></td>
-          <td>${escapeHtml(order.customer_name)}</td>
-          <td>${formatPrice(order.total)}</td>
-          <td>${escapeHtml(order.payment_method)}</td>
-          <td><span class="status-badge status-${statusSlug(order.order_status)}">${escapeHtml(order.order_status)}</span></td>
-          <td><button type="button" class="btn-sm btn-view" data-order-detail="${order.id}">View</button></td>
+          <td><button type="button" class="btn-sm btn-view" data-order-detail="${order.id}">View</button> <button type="button" class="btn-sm btn-complete" data-complete-order="${order.id}">Complete</button></td>
         </tr>`).join('')}
       </tbody>
     </table>
@@ -289,6 +263,27 @@ async function handleOrderChange(event) {
     await loadOrders();
   } finally {
     select.disabled = false;
+  }
+}
+
+async function handleCompleteClick(event) {
+  const button = event.target.closest('[data-complete-order]');
+  if (!button) return;
+  const orderId = button.dataset.completeOrder;
+  button.disabled = true;
+  try {
+    await window.qtApiRequest(`/api/orders/${orderId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ orderStatus: 'Completed' })
+    });
+    showMessage('Order marked as completed.', 'success');
+    await loadOrders();
+    await loadStats();
+  } catch (error) {
+    showMessage(error.message, 'error');
+    await loadOrders();
+  } finally {
+    button.disabled = false;
   }
 }
 
