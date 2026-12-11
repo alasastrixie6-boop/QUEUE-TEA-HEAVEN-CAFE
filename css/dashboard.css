@@ -1510,11 +1510,10 @@ td:nth-child(3) { white-space: normal; max-width: 260px; }
   table-layout: fixed !important;
 }
 
-.customer-orders-page .table-wrap th,
-.customer-orders-page .table-wrap td {
-  word-break: break-word !important;
-  white-space: normal !important;
-  overflow-wrap: break-word !important;
+.customer-orders-page,
+.customer-orders-page body,
+.customer-orders-page html {
+  overflow-x: hidden !important;
 }
 
 .customer-orders-page #noOrdersMsg {
