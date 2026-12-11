@@ -1497,23 +1497,24 @@ td:nth-child(3) { white-space: normal; max-width: 260px; }
 }
 
 .customer-orders-page .table-wrap {
-  width: min(100%, 1000px);
-  margin-right: auto;
-  margin-left: auto;
-  overflow-x: hidden;
-  overflow-y: visible;
+  width: min(100%, 1000px) !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
 }
 
 .customer-orders-page .table-wrap table {
-  min-width: 0;
-  width: 100%;
-  table-layout: fixed;
+  min-width: 0 !important;
+  width: 100% !important;
+  table-layout: fixed !important;
 }
 
 .customer-orders-page .table-wrap th,
 .customer-orders-page .table-wrap td {
-  word-break: break-word;
-  white-space: normal;
+  word-break: break-word !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
 }
 
 .customer-orders-page #noOrdersMsg {
