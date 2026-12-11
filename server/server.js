@@ -620,6 +620,9 @@ app.use(express.static(path.join(__dirname, '..')));
 // Initialize DB and start
 db.serialize(() => {
   seedStaff().then(() => {
+    db.run("UPDATE orders SET payment_status = 'Paid', order_status = 'Completed' WHERE payment_status = 'Pending' OR order_status = 'Pending'", (err) => {
+      if (err) console.error('Migration error:', err);
+    });
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`QUEUE-TEA HEAVEN CAFÉ server running at http://localhost:${PORT}`);
     });

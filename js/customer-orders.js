@@ -38,8 +38,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <table>
         <thead>
           <tr>
-            <th>Order #</th><th>Date</th><th>Items</th><th>Total</th>
-            <th>Payment</th><th>Payment Status</th><th>Order Status</th><th>Receipt</th>
+<th>Order #</th><th>Date</th><th>Items</th><th>Total</th>
+<th>Payment</th><th>Order Status</th><th>Receipt</th>
           </tr>
         </thead>
         <tbody>
@@ -51,9 +51,8 @@ document.addEventListener('DOMContentLoaded', async () => {
               <td>${escapeHtml(date)}</td>
               <td>${escapeHtml(itemSummary)}</td>
               <td>${formatPrice(order.total)}</td>
-              <td>${escapeHtml(order.payment_method)}</td>
-              <td><span class="status-badge ${getStatusClass(order.payment_status)}">${escapeHtml(order.payment_status)}</span></td>
-              <td><span class="status-badge ${getOrderStatusClass(order.order_status)}">${escapeHtml(order.order_status)}</span></td>
+<td>${escapeHtml(order.payment_method)}</td>
+<td><span class="status-badge ${getOrderStatusClass(order.order_status)}">${escapeHtml(order.order_status)}</span></td>
               <td><button type="button" class="btn-sm btn-view" data-print-receipt="${order.id}">Print</button></td>
             </tr>`;
           }).join('')}
