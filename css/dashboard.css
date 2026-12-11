@@ -1500,6 +1500,13 @@ td:nth-child(3) { white-space: normal; max-width: 260px; }
   width: min(100%, 1000px);
   margin-right: auto;
   margin-left: auto;
+  overflow-x: visible;
+}
+
+.customer-orders-page .table-wrap table {
+  min-width: 0;
+  width: 100%;
+  table-layout: auto;
 }
 
 .customer-orders-page #noOrdersMsg {
