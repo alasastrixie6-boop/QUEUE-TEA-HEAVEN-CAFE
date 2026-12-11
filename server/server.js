@@ -411,14 +411,14 @@ app.post('/api/orders', (req, res) => {
         [
           orderNumber, req.session.customerName || 'Customer', req.session.customerEmail || '',
           customerPhone, JSON.stringify(verifiedItems), total, paymentMethod,
-          transactionReference, 'Pending', 'Pending', notes || ''
-        ]
+           transactionReference, 'Paid', 'Completed', notes || ''
+         ]
       );
       await dbRun('COMMIT');
       transactionOpen = false;
       return res.status(201).json({
         id: result.lastID, orderNumber, transactionReference, total,
-        paymentStatus: 'Pending', orderStatus: 'Pending', success: true
+         paymentStatus: 'Paid', orderStatus: 'Completed', success: true
       });
     } catch (err) {
       if (transactionOpen) {
